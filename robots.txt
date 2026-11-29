@@ -1,5 +1,5 @@
 User-agent: *
 Allow: /
-Disallow: /admin.html
+Disallow: /admin
 
-Sitemap: https://jijiapharmacy1110-cyber.github.io/sitemap.xml
+Sitemap: https://jijiapharmacy.com/sitemap.xml
