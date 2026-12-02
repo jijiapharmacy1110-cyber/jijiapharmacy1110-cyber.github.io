@@ -145,6 +145,24 @@ async function importSamples() {
 
 function field(label, input, hint) { return h('label', {}, label, input, hint ? h('small', {}, hint) : null); }
 
+// Store each translation with its item. Existing Chinese-only items stay editable.
+const productLanguages = { name: ['名稱', 120], category: ['類別', 70], summary: ['簡介', 600], brand: ['品牌', 90], spec: ['規格', 220], species: ['適用物種（順序與中文相同，以頓號或逗號分隔）', 200], notice: ['注意事項', 1200], price: ['價格說明（選填）', 80] };
+const newsLanguages = { title: ['標題', 180], body: ['內容', 2800] };
+function translationFields(record, fields) {
+  return h('details', {}, h('summary', {}, '日本語 / English 翻譯（選填）'),
+    ...['ja', 'en'].map(locale => h('fieldset', {}, h('legend', {}, locale === 'ja' ? '日本語' : 'English'),
+      ...Object.entries(fields).map(([key, [label, max]]) => {
+        const value = record.translations?.[locale]?.[key] || '';
+        const props = { name: locale + '-' + key, lang: locale, maxlength: max };
+        return field(label, max > 250 ? h('textarea', {...props, rows: 2}, value) : h('input', {...props, value}));
+      }))));
+}
+function readTranslations(form, fields) {
+  return Object.fromEntries(['ja', 'en'].map(locale => [locale, Object.fromEntries(
+    Object.keys(fields).map(key => [key, form.elements.namedItem(locale + '-' + key).value.trim()])
+  )]));
+}
+
 async function editProduct(p) {
   const isNew = !p;
   p = p || { published: false, floor: '1F', order: 100, featured: false, hasImage: false };
@@ -190,6 +208,7 @@ async function editProduct(p) {
       field('供應狀態', sel('status', STATUS_OPTS)),
       field('排序', inp('order', { type: 'number', step: '1' }), '數字小的排前面')),
     field('注意事項', h('textarea', { name: 'notice', rows: 3, maxlength: 400 }, p.notice || '')),
+    translationFields(p, productLanguages),
     h('label', {}, '圖片', file, h('small', {}, '會自動縮小到寬 640px。請使用自己拍攝或已取得授權的圖片')),
     imgBox,
     h('div', { class: 'a-checks' }, h('label', { class: 'a-switch' }, pub, '在網站顯示'), h('label', { class: 'a-switch' }, feat, '放在首頁精選')),
@@ -209,6 +228,7 @@ async function editProduct(p) {
     const doc = {
       name: v('name'), code: v('code'), floor: v('floor'), category: v('category') || '其他', summary: v('summary'), brand: v('brand'),
       spec: v('spec'), species: v('species'), price: v('price'), status: v('status'), notice: v('notice'),
+      translations: readTranslations(f, productLanguages),
       order: isFinite(order) ? order : 9999, published: pub.checked, featured: feat.checked,
       hasImage: newImage === undefined ? p.hasImage === true : !!newImage, imageUrl: p.imageUrl || '', updatedAt: nowIso(),
     };
@@ -255,6 +275,7 @@ function editNews(n) {
   f.append(h('h2', {}, isNew ? '新增消息' : '編輯消息'),
     h('div', { class: 'grid-2' }, field('日期', h('input', { name: 'date', type: 'date', value: n.date || '' })), field('標題（必填）', h('input', { name: 'title', maxlength: 60, value: n.title || '' }))),
     field('內容', h('textarea', { name: 'body', rows: 5, maxlength: 1000 }, n.body || '')),
+    translationFields(n, newsLanguages),
     field('連結（選填）', h('input', { name: 'link', type: 'url', maxlength: 300, value: n.link || '', placeholder: 'https://' }), '只接受 https:// 開頭的網址'),
     h('div', { class: 'a-checks' }, h('label', { class: 'a-switch' }, pub, '在網站顯示'), h('label', { class: 'a-switch' }, pin, '置頂')),
     err,
@@ -270,7 +291,7 @@ function editNews(n) {
     if (!v('title')) { err.textContent = '請填寫標題。'; return; }
     if (v('link') && !C.safeUrl(v('link'))) { err.textContent = '連結需要是 https:// 開頭的完整網址。'; return; }
     try {
-      await guard(() => backend.set('news', n.id || null, { date: v('date'), title: v('title'), body: v('body'), link: v('link'), published: pub.checked, pinned: pin.checked, updatedAt: nowIso() }), '已儲存');
+      await guard(() => backend.set('news', n.id || null, { date: v('date'), title: v('title'), body: v('body'), translations: readTranslations(f, newsLanguages), link: v('link'), published: pub.checked, pinned: pin.checked, updatedAt: nowIso() }), '已儲存');
       closeDialog(); renderNews();
     } catch (e2) { err.textContent = '儲存失敗，請再試一次。'; }
   });

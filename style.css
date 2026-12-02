@@ -36,6 +36,38 @@ h1, h2, h3, p, ul, ol, dl, dd, figure { margin-top: 0; }
 .pill-closed { background: #f1cfc9; color: #6d2a21; }
 .status-tel { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; font-weight: 500; }
 .status-tel svg { width: 16px; height: 16px; }
+.status-inner { margin-inline-end: auto; }
+.language-control {
+  position: relative; display: inline-flex; flex: none; align-items: center;
+  color: #f7f7ed; border: 1px solid #93aaa0; border-radius: 6px;
+}
+.language-control[hidden] { display: none; }
+.language-control svg { position: absolute; left: 9px; pointer-events: none; }
+.language-control::after {
+  content: ""; position: absolute; right: 11px; width: 6px; height: 6px;
+  border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: translateY(-2px) rotate(45deg); pointer-events: none;
+}
+.language-control select {
+  appearance: none; background: transparent; color: inherit; border: 0; margin: 0;
+  padding: 5px 25px 5px 33px; min-height: 36px; font: inherit; font-size: 14px; cursor: pointer;
+}
+.language-control select:focus-visible { outline: 2px solid #f7e8ad; outline-offset: 3px; }
+.language-control option { background: #fff; color: #20382e; }
+html:lang(en) .brand-name { letter-spacing: .02em; }
+html:lang(en) .brand-name small { display: none; }
+html:lang(en) h1, html:lang(en) h2 { line-height: 1.15; }
+html:lang(en) .action-bar a { text-align: center; }
+html:lang(ja) { --sans: "Hiragino Kaku Gothic ProN","Yu Gothic","Meiryo",sans-serif; --serif: "Hiragino Mincho ProN","Yu Mincho",serif; }
+html:lang(en) .info-table th { width: auto; }
+@media (max-width: 600px) {
+  .status-row { flex-wrap: wrap; gap: 4px 10px; }
+  .status-inner { display: contents; }
+  .status-inner .pill { order: 0; margin-inline-end: auto; }
+  .language-control { order: 1; }
+  .language-control select { min-height: 42px; }
+  .status-row .status-tel { order: 2; }
+  .status-inner .txt { order: 3; flex-basis: 100%; }
+}
 
 /* ---------- 頁首 ---------- */
 .site-header { position: sticky; top: 0; z-index: 30; background: rgba(250, 249, 244, .94); backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); }

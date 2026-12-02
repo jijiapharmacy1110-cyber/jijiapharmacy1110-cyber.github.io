@@ -5,6 +5,7 @@
   'use strict';
   var C = window.JijiaCore;
   if (!C) return;
+  var L = window.JijiaLanguage;
   var CFG = window.JIJIA_CONFIG || { sheets: {}, defaults: {} };
   var FB = window.JIJIA_FALLBACK || { products: [], news: [], settings: {} };
   var params = new URLSearchParams(location.search);
@@ -19,12 +20,14 @@
     Object.keys(props || {}).forEach(function (k) {
       var v = props[k];
       if (v == null || v === false) return;
-      if (k === 'text') n.textContent = v;
+      if (k === 'text') n.textContent = L.text(v);
       else if (k === 'class') n.className = v;
       else if (k === 'html') n.innerHTML = v; // 僅限程式內建的靜態字串
+      else if (k === 'href') n.setAttribute(k, L.link(v));
+      else if (k === 'alt' || k === 'aria-label') n.setAttribute(k, L.text(v));
       else n.setAttribute(k, v === true ? '' : v);
     });
-    (kids || []).forEach(function (c) { if (c) n.appendChild(typeof c === 'string' ? document.createTextNode(c) : c); });
+    (kids || []).forEach(function (c) { if (c) n.appendChild(typeof c === 'string' ? document.createTextNode(L.text(c)) : c); });
     return n;
   }
 
@@ -113,7 +116,7 @@
       body: JSON.stringify({ fields: C.fsEncode(C.inquiryDoc(q)) })
     });
   }
-  var CACHE_KEY = 'jijia-data-v1';
+  var CACHE_KEY = 'jijia-data-v2';
   function loadFirebase() {
     try {
       var c = JSON.parse(sessionStorage.getItem(CACHE_KEY) || 'null');
@@ -147,7 +150,7 @@
             var src = C.imageSrc(C.fsDecode(doc.fields).data);
             if (!src) return;
             m.textContent = '';
-            m.appendChild(el('img', { src: src, alt: prod.name, width: '480', height: '320' }));
+            m.appendChild(el('img', { src: src, alt: L.field(prod, 'name'), width: '480', height: '320' }));
           }, function () { /* 讀不到就維持示意圖 */ });
         });
       }, { rootMargin: '200px' });
@@ -180,9 +183,9 @@
 
     $$('[data-bind]').forEach(function (n) {
       var v = S[n.getAttribute('data-bind')];
-      if (v) n.textContent = v;
+      if (v) n.textContent = L.text(v);
     });
-    $$('[data-hours-label]').forEach(function (n) { n.textContent = state === '籌備中' ? '預計營業時間' : '營業時間'; });
+    $$('[data-hours-label]').forEach(function (n) { n.textContent = L.text(state === '籌備中' ? '預計營業時間' : '營業時間'); });
 
     $$('[data-href]').forEach(function (a) {
       var key = a.getAttribute('data-href'), href = '';
@@ -205,11 +208,11 @@
     });
     $$('[data-status]').forEach(function (n) {
       var st = C.status(S[n.getAttribute('data-status')]) || '規劃中';
-      n.textContent = st;
+      n.textContent = L.text(st);
       n.className = 'badge badge-' + BADGE_CLASS[st];
     });
     $$('iframe[data-map]').forEach(function (f) {
-      var want = 'https://maps.google.com/maps?q=' + encodeURIComponent(S['地址'] || '') + '&output=embed';
+      var want = 'https://maps.google.com/maps?q=' + encodeURIComponent(S['地址'] || '') + '&output=embed&hl=' + (L.current === 'zh-Hant' ? 'zh-TW' : L.current);
       if (S['地址'] && f.getAttribute('src') !== want) f.setAttribute('src', want);
     });
     renderStatusBar(state);
@@ -222,13 +225,13 @@
     var hours = S['營業時間'] || '';
     var msg;
     if (state === '籌備中') {
-      msg = '預計營業時間 ' + hours + '　·　' + (S['預計開幕日'] ? '預計 ' + S['預計開幕日'] + ' 開幕' : '開幕日期與服務項目確認後公告');
+      msg = L.text('預計營業時間') + ' ' + hours + ' · ' + (S['預計開幕日'] ? L.format('預計 {date} 開幕', {date:S['預計開幕日']}) : L.text('開幕日期與服務項目確認後公告'));
     } else if (state === '已開幕') {
-      msg = '營業時間 ' + hours + (S['藥師服務時段'] ? '　·　藥師服務時段 ' + S['藥師服務時段'] : '');
+      msg = L.text('營業時間') + ' ' + hours + (S['藥師服務時段'] ? ' · ' + L.text('藥師服務時段') + ' ' + L.text(S['藥師服務時段']) : '');
     } else {
-      msg = '目前暫停營業，恢復時間請見最新消息或來電洽詢';
+      msg = L.text('目前暫停營業，恢復時間請見最新消息或來電洽詢');
     }
-    if (S['全站公告']) msg += '　·　' + S['全站公告'];
+    if (S['全站公告']) msg += ' · ' + L.text(S['全站公告']);
     bar.textContent = '';
     bar.appendChild(el('span', { class: 'pill pill-' + (state === '籌備中' ? 'prep' : state === '已開幕' ? 'open' : 'closed'), text: state }));
     bar.appendChild(el('span', { class: 'txt', text: msg }));
@@ -246,7 +249,7 @@
   function toast(msg) {
     var t = $('#toast');
     if (!t) return;
-    t.textContent = msg; t.classList.add('show');
+    L.write(t, msg); t.classList.add('show');
     clearTimeout(toastTimer);
     toastTimer = setTimeout(function () { t.classList.remove('show'); }, 2600);
   }
@@ -270,15 +273,21 @@
     var list = DATA.products.map(function (raw, i) {
       var p = C.normalizeProduct(raw, i);
       p.docId = raw._id || ''; p.hasImage = raw._hasImage === true;
+      p.translations = raw._translations || {};
       return p;
     }).filter(function (p) { return p.name; });
     if (!PREVIEW) list = list.filter(function (p) { return p.publishable; });
     return C.sortProducts(list);
   }
+  function speciesLabel(p, species, locale) {
+    var lang = locale || L.current, index = p.species.indexOf(species);
+    var translated = (p.translations[lang] || {}).species;
+    return (typeof translated === 'string' && translated.split(/[、,，;；\/]+/)[index] || '').trim() || L.text(species, lang);
+  }
   function productCard(p) {
     var media = el('div', { class: 'p-media ' + (p.floor === '2F' ? 'tone-nature' : 'tone-care') });
     if (p.image) {
-      var img = el('img', { src: p.image, alt: p.name, loading: 'lazy', width: '480', height: '320' });
+      var img = el('img', { src: p.image, alt: L.field(p, 'name'), loading: 'lazy', width: '480', height: '320' });
       img.addEventListener('error', function () { media.textContent = ''; media.appendChild(iconSvg(iconKeyFor(p))); media.appendChild(el('span', { class: 'p-ph', text: '圖片準備中' })); });
       media.appendChild(img);
     } else {
@@ -288,20 +297,20 @@
     }
     var meta = el('p', { class: 'p-meta' }, [
       p.floor ? el('span', { class: 'floor-tag', text: p.floor }) : null,
-      el('span', { text: p.category })
+      el('span', { text: L.field(p, 'category') })
     ]);
     var foot = el('div', { class: 'p-foot' }, [
       p.status ? el('span', { class: 'badge badge-' + BADGE_CLASS[p.status], text: p.status }) : null,
-      p.price ? el('span', { class: 'price', text: p.price }) : null
+      p.price ? el('span', { class: 'price', text: L.field(p, 'price') }) : null
     ]);
     var btn = el('button', { type: 'button', class: 'link-btn', 'aria-haspopup': 'dialog' }, ['查看與洽詢 ', el('span', { 'aria-hidden': 'true', text: '↗' })]);
     btn.addEventListener('click', function () { openItem(p, btn); });
     var body = el('div', { class: 'p-body' }, [
       meta,
-      el('h3', { text: p.name }),
-      p.brand ? el('p', { class: 'p-brand', text: p.brand }) : null,
-      el('p', { class: 'p-sum', text: p.summary }),
-      p.species.length ? el('ul', { class: 'tags', 'aria-label': '適用物種' }, p.species.map(function (s) { return el('li', { text: s }); })) : null,
+      el('h3', { text: L.field(p, 'name') }),
+      p.brand ? el('p', { class: 'p-brand', text: L.field(p, 'brand') }) : null,
+      el('p', { class: 'p-sum', text: L.field(p, 'summary') }),
+      p.species.length ? el('ul', { class: 'tags', 'aria-label': '適用物種' }, p.species.map(function (s) { return el('li', { text: speciesLabel(p, s) }); })) : null,
       foot, btn
     ]);
     if (PREVIEW && p.issues.length) {
@@ -312,7 +321,7 @@
   }
 
   function inquiryMessage(p) {
-    return '您好，我想詢問「' + p.name + '」' + (p.id ? '（編號 ' + p.id + '）' : '') + '，想了解供貨情況與使用方式。';
+    return L.format('您好，我想詢問「{name}」{code}，想了解供貨情況與使用方式。', { name: L.field(p, 'name'), code: p.id ? L.format('（編號 {id}）', {id:p.id}) : '' });
   }
 
   function openItem(p, opener) {
@@ -321,10 +330,10 @@
     var box = $('#item-dialog-body', dlg);
     box.textContent = '';
     var rows = [];
-    if (p.brand) rows.push(['品牌', p.brand]);
-    if (p.spec) rows.push(['規格', p.spec]);
-    if (p.species.length) rows.push(['適用物種', p.species.join('、')]);
-    if (p.price) rows.push(['參考價格', p.price + '（以門市確認為準）']);
+    if (p.brand) rows.push(['品牌', L.field(p, 'brand')]);
+    if (p.spec) rows.push(['規格', L.field(p, 'spec')]);
+    if (p.species.length) rows.push(['適用物種', p.species.map(function (s) { return speciesLabel(p, s); }).join(L.current === 'en' ? ', ' : '、')]);
+    if (p.price) rows.push(['參考價格', L.format('{price}（以門市確認為準）', {price:L.field(p, 'price')})]);
     var dl = el('dl', { class: 'spec' });
     rows.forEach(function (r) { dl.appendChild(el('div', null, [el('dt', { text: r[0] }), el('dd', { text: r[1] })])); });
 
@@ -338,15 +347,15 @@
     var ig = C.safeUrl(S['Instagram連結']); if (ig) actions.appendChild(el('a', { class: 'btn btn-ghost', href: ig, target: '_blank', rel: 'noopener noreferrer', text: 'Instagram 私訊' }));
     var line = C.safeUrl(S['LINE連結']); if (line) actions.appendChild(el('a', { class: 'btn btn-ghost', href: line, target: '_blank', rel: 'noopener noreferrer', text: 'LINE 洽詢' }));
     if (/寄宿/.test(p.name + p.category)) actions.appendChild(el('a', { class: 'btn btn-ghost', href: 'boarding.html', text: '前往寄宿洽詢' }));
-    else if (HAS_FB) actions.appendChild(el('a', { class: 'btn btn-ghost', href: 'contact.html?item=' + encodeURIComponent(p.name + (p.id ? '（' + p.id + '）' : '')) + '#inquiry', text: '線上留言洽詢' }));
+    else if (HAS_FB) actions.appendChild(el('a', { class: 'btn btn-ghost', href: 'contact.html?item=' + encodeURIComponent(p.name + (p.id ? '（' + p.id + '）' : '')) + '&itemLabel=' + encodeURIComponent(L.field(p, 'name')) + '#inquiry', text: '線上留言洽詢' }));
 
     [
-      el('p', { class: 'p-meta' }, [p.floor ? el('span', { class: 'floor-tag', text: p.floor }) : null, el('span', { text: p.category })]),
-      el('h2', { id: 'item-dialog-title', text: p.name }),
+      el('p', { class: 'p-meta' }, [p.floor ? el('span', { class: 'floor-tag', text: p.floor }) : null, el('span', { text: L.field(p, 'category') })]),
+      el('h2', { id: 'item-dialog-title', text: L.field(p, 'name') }),
       p.status ? el('p', null, [el('span', { class: 'badge badge-' + BADGE_CLASS[p.status], text: p.status })]) : null,
-      el('p', { class: 'dlg-sum', text: p.summary }),
+      el('p', { class: 'dlg-sum', text: L.field(p, 'summary') }),
       rows.length ? dl : null,
-      p.notice ? el('div', { class: 'dlg-note' }, [el('strong', { text: '注意事項' }), el('p', { text: p.notice })]) : null,
+      p.notice ? el('div', { class: 'dlg-note' }, [el('strong', { text: '注意事項' }), el('p', { text: L.field(p, 'notice') })]) : null,
       el('div', { class: 'dlg-msg' }, [el('span', { class: 'lbl', text: '洽詢訊息範例' }), el('p', { text: msg })]),
       actions,
       el('p', { class: 'fine', text: '本網站不提供線上購物與付款；實際品項、價格與供應情況以門市確認為準。' })
@@ -412,7 +421,7 @@
       catBox.textContent = '';
       if (cats.length > 1) {
         catBox.appendChild(chip('全部類別', 'all', st.cat, function (v) { st.cat = v; st.limit = 24; update(); }));
-        cats.forEach(function (c) { catBox.appendChild(chip(c, c, st.cat, function (v) { st.cat = v; st.limit = 24; update(); })); });
+        cats.forEach(function (c) { catBox.appendChild(chip(L.field(items.find(function (p) { return p.category === c; }), 'category'), c, st.cat, function (v) { st.cat = v; st.limit = 24; update(); })); });
       }
       catBox.hidden = cats.length <= 1;
       var sps = uniq([].concat.apply([], items.filter(inFloor).map(function (p) { return p.species; })));
@@ -421,7 +430,7 @@
       if (sps.length) {
         spBox.appendChild(el('span', { class: 'f-label', text: '依物種找' }));
         spBox.appendChild(chip('全部', 'all', st.sp, function (v) { st.sp = v; st.limit = 24; update(); }));
-        sps.forEach(function (s) { spBox.appendChild(chip(s, s, st.sp, function (v) { st.sp = v; st.limit = 24; update(); })); });
+        sps.forEach(function (s) { spBox.appendChild(chip(speciesLabel(items.find(function (p) { return p.species.includes(s); }), s), s, st.sp, function (v) { st.sp = v; st.limit = 24; update(); })); });
       }
       spBox.hidden = !sps.length;
     }
@@ -430,7 +439,10 @@
       if (st.cat !== 'all' && p.category !== st.cat) return false;
       if (st.sp !== 'all' && p.species.indexOf(st.sp) < 0) return false;
       if (st.q) {
-        var hay = [p.name, p.brand, p.category, p.summary, p.species.join(' ')].join(' ').toLowerCase();
+        var hay = ['zh-Hant', 'en', 'ja'].map(function (locale) {
+          return ['name','brand','category','summary'].map(function (field) { return L.field(p, field, locale); })
+            .concat(p.species.map(function (s) { return speciesLabel(p, s, locale); })).join(' ');
+        }).join(' ').toLowerCase();
         if (hay.indexOf(st.q) < 0) return false;
       }
       return true;
@@ -444,19 +456,19 @@
       }
       list.slice(0, st.limit).forEach(function (p) { grid.appendChild(productCard(p)); });
       if (!list.length) grid.appendChild(el('p', { class: 'empty', text: items.length ? '找不到符合的項目，換個條件試試，或直接洽詢門市。' : '目前沒有可顯示的項目，歡迎直接洽詢門市。' }));
-      count.textContent = list.length ? '共 ' + list.length + ' 個項目' + (list.length > st.limit ? '，已顯示 ' + st.limit + ' 個' : '') : '';
+      count.textContent = list.length ? L.format('共 {count} 個項目', {count:list.length}) + (list.length > st.limit ? L.format('，已顯示 {shown} 個', {shown:st.limit}) : '') : '';
       more.hidden = list.length <= st.limit;
     }
     function syncUrl() {
-      var u = new URLSearchParams();
-      if (PREVIEW) u.set('preview', '1');
-      if (st.floor !== 'all') u.set('floor', st.floor);
-      if (st.cat !== 'all') u.set('cat', st.cat);
-      try { history.replaceState(null, '', location.pathname + (u.toString() ? '?' + u.toString() : '')); } catch (e) { /* 忽略 */ }
+      var url = new URL(location.href);
+      if (st.floor !== 'all') url.searchParams.set('floor', st.floor); else url.searchParams.delete('floor');
+      if (st.cat !== 'all') url.searchParams.set('cat', st.cat); else url.searchParams.delete('cat');
+      try { history.replaceState(history.state, '', url); } catch (e) { /* 忽略 */ }
     }
     function update() { drawFilters(); drawGrid(); syncUrl(); }
     q.addEventListener('input', function () { st.q = q.value.trim().toLowerCase(); st.limit = 24; drawGrid(); });
     more.addEventListener('click', function () { st.limit += 24; drawGrid(); });
+    document.addEventListener('jijia:language', update);
     update();
   }
 
@@ -464,14 +476,16 @@
   function renderNews() {
     $$('[data-news]').forEach(function (box) {
       var mode = box.getAttribute('data-news');
-      var list = C.sortNews(DATA.news.map(C.normalizeNews).filter(function (n) { return n.publishable; }));
+      var list = C.sortNews(DATA.news.map(function (raw, i) {
+        var n = C.normalizeNews(raw, i); n.translations = raw._translations || {}; return n;
+      }).filter(function (n) { return n.publishable; }));
       if (/^latest:/.test(mode)) list = list.slice(0, parseInt(mode.split(':')[1], 10) || 3);
       box.textContent = '';
       if (!list.length) { box.appendChild(el('p', { class: 'empty', text: '目前沒有最新消息，有更新時會在這裡公告。' })); return; }
       list.forEach(function (n) {
         var body = el('div', { class: 'news-body' }, [
-          el('h3', { text: n.title }),
-          n.body ? el('p', { text: n.body }) : null,
+          el('h3', { text: L.field(n, 'title') }),
+          n.body ? el('p', { text: L.field(n, 'body') }) : null,
           n.link ? el('a', { class: 'text-link', href: n.link, target: '_blank', rel: 'noopener noreferrer', text: '了解更多 ↗' }) : null
         ]);
         box.appendChild(el('article', { class: 'news-item' }, [
@@ -492,19 +506,27 @@
     var iso = today.toISOString().slice(0, 10);
     form.elements.checkin.min = iso; form.elements.checkout.min = iso;
 
-    form.addEventListener('submit', function (e) {
-      e.preventDefault();
-      err.textContent = '';
+    var generated = null;
+    function draft() {
       var d = new FormData(form);
       function v(k) { return String(d.get(k) || '').trim(); }
-      if (!v('species')) { err.textContent = '請先填寫物種，我們才能評估是否可接待。'; form.elements.species.focus(); return; }
-      if (v('checkin') && v('checkout') && v('checkout') < v('checkin')) { err.textContent = '接回日期不能早於入住日期。'; form.elements.checkout.focus(); return; }
-      var lines = ['您好，我想洽詢特寵寄宿：'];
+      var lines = [L.text('您好，我想洽詢特寵寄宿：')];
       [['稱呼', 'name'], ['物種', 'species'], ['數量', 'count'], ['體型／年齡階段', 'size'], ['希望入住', 'checkin'], ['希望接回', 'checkout'],
         ['飼養設備與餵食', 'feeding'], ['溫濕度／照護注意', 'care'], ['其他備註', 'note'], ['方便聯絡的方式', 'contact']
-      ].forEach(function (f) { if (v(f[1])) lines.push(f[0] + '：' + v(f[1])); });
-      lines.push('（此為網站洽詢訊息，尚非預約成立，請門市評估後回覆。）');
-      out.value = lines.join('\n');
+      ].forEach(function (f) { if (v(f[1])) lines.push(L.format('{label}：{value}', {label:L.text(f[0]), value:v(f[1])})); });
+      lines.push(L.text('（此為網站洽詢訊息，尚非預約成立，請門市評估後回覆。）'));
+      return lines.join('\n');
+    }
+    document.addEventListener('jijia:language', function () {
+      if (!result.hidden && out.value === generated) { generated = draft(); out.value = generated; }
+    });
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      L.write(err, '');
+      if (!form.elements.species.value.trim()) { L.write(err, '請先填寫物種，我們才能評估是否可接待。'); form.elements.species.focus(); return; }
+      if (form.elements.checkin.value && form.elements.checkout.value && form.elements.checkout.value < form.elements.checkin.value) { L.write(err, '接回日期不能早於入住日期。'); form.elements.checkout.focus(); return; }
+      generated = draft();
+      out.value = generated;
       result.hidden = false;
       result.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'nearest' });
       out.focus();
@@ -512,7 +534,7 @@
     $('#composer-copy').addEventListener('click', function () {
       copyText(out.value).then(function (ok) { toast(ok ? '已複製訊息，請貼到下方管道送出' : '複製失敗，請手動選取訊息文字'); });
     });
-    form.addEventListener('reset', function () { result.hidden = true; err.textContent = ''; });
+    form.addEventListener('reset', function () { result.hidden = true; generated = null; L.write(err, ''); });
   }
 
   /* ---------- 線上洽詢表單（接了後台才會出現） ---------- */
@@ -525,7 +547,20 @@
       if (item && form.elements.item) {
         form.elements.item.value = item.slice(0, 120);
         if (form.elements.type && form.elements.type.tagName === 'SELECT') form.elements.type.value = '商品';
-        if (form.elements.message && !form.elements.message.value) form.elements.message.value = '我想詢問「' + item.slice(0, 120) + '」：';
+        var suppliedLanguage = L.current, lastDraft = '';
+        function prefill() {
+          var field = form.elements.message;
+          if (!field || field.value !== lastDraft) return;
+          var name = item.replace(/（[^（）]*）$/, '').slice(0, 120);
+          var p = allProducts().find(function (entry) { return entry.name === name; });
+          var supplied = suppliedLanguage === L.current && params.get('itemLabel');
+          var label = p ? L.field(p, 'name') : supplied ? supplied.slice(0, 120) : L.text(name);
+          lastDraft = L.format('我想詢問「{item}」：', {item:label + item.slice(name.length, 120)});
+          field.value = lastDraft;
+        }
+        prefill();
+        document.addEventListener('jijia:language', prefill);
+        document.addEventListener('jijia:data', prefill, {once:true});
       }
       form.addEventListener('submit', function (e) {
         e.preventDefault();
@@ -539,18 +574,18 @@
           consent: form.elements.consent.checked
         };
         var errs = C.inquiryErrors(q);
-        if (errs.length) { status.textContent = errs[0]; status.className = 'inq-status is-error'; return; }
+        if (errs.length) { L.write(status, errs[0]); status.className = 'inq-status is-error'; return; }
         var finish = function () { form.hidden = true; if (done) { done.hidden = false; done.focus(); } };
         if (form.elements.website && form.elements.website.value) { finish(); return; } // 機器人陷阱欄位
         var last = 0; try { last = Number(localStorage.getItem('jijia-inq-last') || 0); } catch (e2) { /* 忽略 */ }
-        if (Date.now() - last < 30000) { status.textContent = '剛剛已送出一則洽詢，請稍候 30 秒再送。'; status.className = 'inq-status is-error'; return; }
-        btn.disabled = true; status.textContent = '送出中…'; status.className = 'inq-status';
+        if (Date.now() - last < 30000) { L.write(status, '剛剛已送出一則洽詢，請稍候 30 秒再送。'); status.className = 'inq-status is-error'; return; }
+        btn.disabled = true; L.write(status, '送出中…'); status.className = 'inq-status';
         sendInquiry(q).then(function () {
           try { localStorage.setItem('jijia-inq-last', String(Date.now())); } catch (e3) { /* 忽略 */ }
           finish();
         }, function () {
           btn.disabled = false;
-          status.textContent = '送出失敗，內容還在這裡沒有遺失。請再試一次，或改用電話聯絡。';
+          L.write(status, '送出失敗，內容還在這裡沒有遺失。請再試一次，或改用電話聯絡。');
           status.className = 'inq-status is-error';
         });
       });
@@ -561,11 +596,12 @@
   function initChrome() {
     var btn = $('.menu-toggle'), nav = $('#nav');
     if (btn && nav) {
-      var close = function () { nav.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); btn.setAttribute('aria-label', '開啟導覽選單'); };
+      var close = function () { nav.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); btn.setAttribute('aria-label', L.text('開啟導覽選單')); };
+      document.addEventListener('jijia:language', function () { btn.setAttribute('aria-label', L.text(nav.classList.contains('open') ? '關閉導覽選單' : '開啟導覽選單')); });
       btn.addEventListener('click', function () {
         var open = nav.classList.toggle('open');
         btn.setAttribute('aria-expanded', String(open));
-        btn.setAttribute('aria-label', open ? '關閉導覽選單' : '開啟導覽選單');
+        btn.setAttribute('aria-label', L.text(open ? '關閉導覽選單' : '開啟導覽選單'));
       });
       $$('a', nav).forEach(function (a) { a.addEventListener('click', close); });
       document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && nav.classList.contains('open')) { close(); btn.focus(); } });
@@ -599,10 +635,11 @@
     initComposer();
     initInquiryForms();
     loadAll().then(function () {
-      applySettings();
-      renderTeasers();
+      function display() { applySettings(); renderTeasers(); renderNews(); }
+      display();
       initCatalog();
-      renderNews();
+      document.addEventListener('jijia:language', display);
+      document.dispatchEvent(new Event('jijia:data'));
       document.documentElement.classList.add('data-ready');
     });
   }

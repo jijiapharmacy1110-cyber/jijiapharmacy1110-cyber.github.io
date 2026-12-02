@@ -2,6 +2,7 @@
 (function () {
   'use strict';
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var localize = window.JijiaLanguage.text;
   document.querySelectorAll('[data-cat-carousel]').forEach(function (track, n) {
     var slides = Array.from(track.children);
     if (slides.length < 2) return;
@@ -9,7 +10,6 @@
     track.classList.add('cat-carousel');
     track.id = track.id || 'cat-carousel-' + n;
     track.setAttribute('role', 'region');
-    track.setAttribute('aria-label', track.getAttribute('data-cat-carousel') + '輪播');
     track.tabIndex = 0;
     var controls = document.createElement('div');
     controls.className = 'cat-carousel-controls';
@@ -19,8 +19,8 @@
     controls.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-controls', track.id); });
     function update() {
       count.textContent = (index + 1) + ' / ' + slides.length;
-      toggle.textContent = paused ? '播放輪播' : '暫停輪播';
-      toggle.setAttribute('aria-label', paused ? '播放自動輪播' : '暫停自動輪播');
+      toggle.textContent = localize(paused ? '播放輪播' : '暫停輪播');
+      toggle.setAttribute('aria-label', localize(paused ? '播放自動輪播' : '暫停自動輪播'));
     }
     function position(i) { return slides[i].offsetLeft - slides[0].offsetLeft; }
     function go(i) {
@@ -55,6 +55,13 @@
       var rect = track.getBoundingClientRect();
       if (!paused && !hovered && !document.hidden && !track.contains(document.activeElement) && !controls.contains(document.activeElement) && rect.bottom > 0 && rect.top < window.innerHeight) go(index + 1);
     }, 5000);
-    update();
+    function updateLanguage() {
+      track.setAttribute('aria-label', localize(track.getAttribute('data-cat-carousel') + '輪播'));
+      controls.querySelector('[data-prev]').setAttribute('aria-label', localize('上一張'));
+      controls.querySelector('[data-next]').setAttribute('aria-label', localize('下一張'));
+      update();
+    }
+    document.addEventListener('jijia:language', updateLanguage);
+    updateLanguage();
   });
 })();
