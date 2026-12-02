@@ -153,6 +153,20 @@
     if (DRUG_PATTERN.test(p.category + ' ' + p.name)) p.issues.push('類別／名稱含藥品相關字詞，不可列入商品目錄');
     var claims = findClaims([p.name, p.brand, p.summary, p.spec, p.notice]);
     if (claims.length) p.issues.push('文案含疑似醫療效能字詞：' + claims.join('、'));
+    var translated = raw._translations || {};
+    ['ja', 'en'].forEach(function (lang) {
+      var copy = translated[lang];
+      if (!copy) return;
+      var label = lang === 'ja' ? '日文' : '英文';
+      var heading = [copy.name, copy.category].join(' ');
+      var words = [copy.name, copy.category, copy.brand, copy.summary, copy.spec, copy.notice].join(' ');
+      if (DRUG_PATTERN.test(heading) || /処方薬|医療用医薬品|一般用医薬品|医薬品|\b(prescription drugs?|prescription medicines?|OTC medicines?|OTC drugs?|over.the.counter (?:medicines?|drugs?))\b/i.test(heading)) {
+        p.issues.push(label + '類別／名稱含藥品相關字詞');
+      }
+      if (findClaims([words]).length || /治癒|根治|治療|がん予防|血圧を下げ|血糖値を下げ|必ず効く|\b(cures?|miracle cures?|guaranteed effective|prevents? cancer|lowers? (?:blood (?:pressure|sugar)|cholesterol))\b/i.test(words)) {
+        p.issues.push(label + '文案含疑似醫療效能字詞');
+      }
+    });
     p.publishable = !p.issues.length;
     return p;
   }
@@ -226,7 +240,7 @@
       '名稱': str(d.name), '品牌': str(d.brand), '簡介': str(d.summary), '規格': str(d.spec),
       '適用物種': str(d.species), '狀態': str(d.status), '價格': str(d.price), '圖片': str(d.imageUrl),
       '精選': d.featured === true ? '是' : '', '排序': d.order == null ? '' : str(d.order), '注意事項': str(d.notice),
-      _id: id || '', _hasImage: d.hasImage === true
+      _id: id || '', _hasImage: d.hasImage === true, _translations: d.translations || {}
     };
   }
   function productRawToDoc(raw) {
@@ -246,7 +260,7 @@
   }
   function newsDocToRaw(d) {
     return { '日期': str(d.date), '顯示': d.published === true ? '是' : '否', '置頂': d.pinned === true ? '是' : '',
-      '標題': str(d.title), '內容': str(d.body), '連結': str(d.link) };
+      '標題': str(d.title), '內容': str(d.body), '連結': str(d.link), _translations: d.translations || {} };
   }
 
   /* ---------- 線上洽詢 ---------- */
