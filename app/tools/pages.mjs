@@ -6,6 +6,11 @@ import { SITE_DEFAULTS, SERVICES_1F, SERVICES_2F } from '../src/schema.js';
 export const ORIGIN = 'https://jijiapharmacy.com';
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const D = SITE_DEFAULTS;
+const landline = '02-2876-7992';
+const landHref = 'tel:+886' + landline.replace(/\D/g, '').slice(1);
+const landLabel = { zh: '市話', en: 'Landline', ja: '固定電話' };
+const mobileLabel = { zh: '手機', en: 'Mobile', ja: '携帯電話' };
+const phonePair = lang => `<a href="${landHref}">${landLabel[lang]} ${landline}</a><br><a href="${telHref}" data-tel>${mobileLabel[lang]} <span data-s="電話">${esc(D['電話'])}</span></a>`;
 const telHref = 'tel:+886' + D['電話'].replace(/\D/g, '').slice(1);
 const mapHref = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(D['地址'] + ' 吉佳藥局');
 
@@ -48,7 +53,7 @@ function footer(lang) {
   return `<footer class="site-footer"><div class="wrap">
 <div class="grid">
 <div><a class="brand" href="${pathOf('home', lang)}"><img src="/assets/brand-mark-72.webp" alt="" width="36" height="37" loading="lazy"><span class="brand-name"><b>${lang === 'ja' ? '吉佳薬局' : '吉佳藥局'}</b><span>JIJIA PHARMACY</span></span></a>
-<p style="margin-top:1rem">${esc(D['地址'])}<br><a href="${telHref}" data-tel>${esc(D['電話'])}</a></p>
+<p style="margin-top:1rem">${esc(D['地址'])}<br>${phonePair(lang)}</p>
 <p class="small" style="color:#B4B6AA">${esc(L(U.footerNote))}</p></div>
 <div><h2>${esc(L(U.floor1))}</h2><ul>${link('pharmacy')}${link('products')}</ul></div>
 <div><h2>${esc(L(U.floor2))}</h2><ul>${link('nature')}${link('boarding')}${link('zukan')}</ul></div>
@@ -108,8 +113,9 @@ function plaque(lang) {
 <dl><dt>${esc(L(U.hours))}</dt><dd><span data-s="營業時間">${esc(D['營業時間'])}</span> <small data-when-preopen>（${esc(L(U.afterOpen))}）</small></dd>
 <div data-if="藥師服務時段" hidden><dt style="margin-top:.5rem">${esc(L(U.pharmacistHours))}</dt><dd data-s="藥師服務時段"></dd></div></dl>
 <dl class="addr"><dt>${esc(L(U.address))}</dt><dd><span lang="zh-Hant-TW" data-s="地址">${esc(D['地址'])}</span> <button type="button" class="copy-addr" data-copy-addr>${esc(L(U.copyAddr))}</button></dd></dl>
-<div class="actions">
-<a class="btn btn-solid" href="${telHref}" data-tel>${ICON.phone}<span>${esc(L(U.call))} <span data-s="電話">${esc(D['電話'])}</span></span></a>
+<div class="actions" style="max-width:22rem">
+<a class="btn btn-solid" href="${landHref}">${ICON.phone}<span>${landLabel[lang]} ${landline}</span></a>
+<a class="btn btn-line" href="${telHref}" data-tel><span>${mobileLabel[lang]} <span data-s="電話">${esc(D['電話'])}</span></span></a>
 <a class="btn btn-line" data-line hidden href="#" rel="noopener">${ICON.chat}${esc(L(U.line))}</a>
 <a class="btn btn-line" href="${mapHref}" data-map rel="noopener">${ICON.pin}${esc(L(U.directions))}</a>
 </div></div>`;
@@ -120,7 +126,7 @@ const cta = (lang) => {
   return `<section class="section rule-top"><div class="wrap visit">
 <div><h2>${esc(L(T('你的下一站，吉佳。')))}</h2><p class="lede">${esc(L(T('領藥、選物、寄宿或參觀，歡迎先與我們聯絡，再安排這次來訪。')))}</p>
 <dl class="info-list" style="margin-top:1.5rem;max-width:34rem"><dt>${esc(L(U.address))}</dt><dd><span lang="zh-Hant-TW" data-s="地址">${esc(D['地址'])}</span>${lang !== 'zh' ? '<br><span lang="en" class="small">No. 746, Sec. 6, Zhongshan N. Rd., Shilin Dist., Taipei City</span>' : ''}</dd><dt>${esc(L(U.hours))}</dt><dd data-s="營業時間">${esc(D['營業時間'])}</dd></dl>
-<div class="hero-links" style="margin-top:1.5rem"><a class="btn btn-solid" href="${telHref}" data-tel>${ICON.phone}${esc(L(U.call))}</a><a class="btn btn-line" href="${mapHref}" data-map rel="noopener">${ICON.pin}${esc(L(U.directions))}</a><a class="btn btn-quiet" href="${pathOf('contact', lang)}">${esc(L(U.contact))}</a></div></div>
+<div class="hero-links" style="margin-top:1.5rem"><a class="btn btn-solid" href="${landHref}">${ICON.phone}${esc(L(U.call))}</a><a class="btn btn-line" href="${mapHref}" data-map rel="noopener">${ICON.pin}${esc(L(U.directions))}</a><a class="btn btn-quiet" href="${pathOf('contact', lang)}">${esc(L(U.contact))}</a></div></div>
 <div class="art" aria-hidden="true">${herb({ id: 'cta-hb-' + lang })}</div></div></section>`;
 };
 
@@ -141,7 +147,7 @@ function home(lang, seed) {
 <div><ul class="svc" data-open2f></ul><p class="empty" data-open2f-empty>${esc(L(CLIENT.closed2f))}</p>
 <p class="small" style="margin-top:1.25rem">${esc(L(T('二樓為特寵用品、寄宿洽詢、造景與標本空間，不提供動物疾病診斷、處方或獸醫醫療服務。')))}</p>
 <a class="link-arrow" href="${pathOf('nature', lang)}">${esc(L(T('探索自然空間')))}</a></div></div></div>`;
-  const ld = { '@context': 'https://schema.org', '@type': ['Pharmacy', 'LocalBusiness'], '@id': ORIGIN + '/#store', name: '吉佳藥局 JIJIA PHARMACY', url: ORIGIN + pathOf('home', lang), logo: ORIGIN + '/assets/brand-mark.png', image: ORIGIN + '/assets/og-image.png', telephone: '+886-972-960-069',
+  const ld = { '@context': 'https://schema.org', '@type': ['Pharmacy', 'LocalBusiness'], '@id': ORIGIN + '/#store', name: '吉佳藥局 JIJIA PHARMACY', url: ORIGIN + pathOf('home', lang), logo: ORIGIN + '/assets/brand-mark.png', image: ORIGIN + '/assets/og-image.png', telephone: [landHref.slice(4), telHref.slice(4)],
     address: { '@type': 'PostalAddress', streetAddress: '中山北路六段746號', addressLocality: '士林區', addressRegion: '臺北市', addressCountry: 'TW' }, sameAs: [D['Instagram連結'], D['Threads連結']] };
   return layout({ lang, page: 'home', title: L(U.brand) + '｜' + L(T('在日常裡，照顧健康。在生活裡，探索生命。', 'Care for your health, day to day. Explore life, as you live it.', '日々の暮らしで、健康を。暮らしのなかで、いのちを探る。')),
     desc: L(lede), jsonld: [ld], body: `
@@ -210,7 +216,7 @@ ${svc('居家醫材', T('居家照護用品與醫材'), T('血壓計、體溫計
 <section class="section zone-paper"><div class="wrap">
 <div class="section-head"><h2>${esc(L(T('領藥前，先問一聲。')))}</h2><p>${esc(L(T('以下為服務開放後的建議流程；開放前請以頁面上的服務狀態為準。')))}</p></div>
 <ol class="steps"><li><h3>${esc(L(T('電話或私訊詢問')))}</h3><p>${esc(L(T('告訴我們藥品或處方內容，以及希望領取的日期。')))}</p></li><li><h3>${esc(L(T('門市確認備貨與時段')))}</h3><p>${esc(L(T('確認藥品是否常備、需要備藥多久，以及藥師在場的時段。')))}</p></li><li><h3>${esc(L(T('攜帶處方箋到店')))}</h3><p>${esc(L(T('依處方箋及藥師說明領藥，並取得用藥說明；領藥時間與次數依處方箋及健保規範，藥師會協助說明。')))}</p></li></ol>
-<dl class="info-list" style="margin-top:2.5rem;max-width:40rem"><dt>${esc(L(U.pharmacistHours))}</dt><dd><span data-s="藥師服務時段" data-empty="${esc(L(T('確認後公告')))}">${esc(L(T('確認後公告')))}</span></dd><dt>${esc(L(T('電話洽詢')))}</dt><dd><a href="${telHref}" data-tel data-s="電話">${esc(D['電話'])}</a></dd></dl>
+<dl class="info-list" style="margin-top:2.5rem;max-width:40rem"><dt>${esc(L(U.pharmacistHours))}</dt><dd><span data-s="藥師服務時段" data-empty="${esc(L(T('確認後公告')))}">${esc(L(T('確認後公告')))}</span></dd><dt>${esc(L(T('電話洽詢')))}</dt><dd>${phonePair(lang)}</dd></dl>
 <p class="small" style="margin-top:1rem">${esc(L(T('請不要在電話、訊息或網站上提供身分證字號、健保卡號等不必要的敏感資料，到店時再由藥師核對。')))}</p></div></section>
 <section class="section"><div class="wrap two-col"><div><h2>${esc(L(T('用藥或保健諮詢前，可以先準備。')))}</h2></div>
 <ul class="checklist"><li>${esc(L(T('目前使用中的藥品與保健食品清單（或包裝照片）')))}</li><li>${esc(L(T('過去的過敏或不適經驗')))}</li><li>${esc(L(T('想了解的問題與日常飲食、作息狀況')))}</li><li>${esc(L(T('使用對象（本人、長輩或孩子）與年齡')))}</li></ul></div></section>
@@ -246,7 +252,7 @@ ${svc('參觀預約', T('預約參觀'), T('先聯絡確認開放時段與參觀
 <div><ul class="checklist"><li>${esc(L(T('來訪前請先聯絡，確認開放時段。')))}</li><li>${esc(L(T('請不要敲玻璃、隨意觸摸或餵食，讓動物自己決定休息或活動。')))}</li><li>${esc(L(T('拍照請關閉閃光燈，並避免突然的大聲響。')))}</li><li>${esc(L(T('兒童請由大人陪同，並保持安靜、放慢腳步。')))}</li></ul>
 <div class="note" style="margin-top:2rem"><strong class="t">${esc(L(T('二樓不提供獸醫醫療服務')))}</strong><p>${esc(L(T('二樓不提供動物疾病診斷、處方與獸醫醫療服務。動物若有身體不適，請洽合格的獸醫院。')))}</p></div></div></div></section>
 <section class="section rule-top"><div class="wrap"><div class="section-head"><h2>${esc(L(T('二樓的商品類別', 'Upstairs catalog', '2階の商品カテゴリー')))}</h2><p>${esc(L(T('以下為類別導覽，不代表庫存或價格。實際品牌、品項與供應情況，請洽門市。')))}</p></div><div class="products" data-products-floor="2F"><p class="empty">${esc(L(CLIENT.loading))}</p></div></div></section>
-<section class="section rule-top"><div class="wrap visit"><div><h2>${esc(L(T('想看看二樓？')))}</h2><p class="lede">${esc(L(T('先聯絡我們確認開放時段，再安排這次參觀。')))}</p><div class="hero-links" style="margin-top:1.5rem"><a class="btn btn-solid" href="${telHref}" data-tel>${ICON.phone}${esc(L(U.call))}</a><a class="btn btn-line" href="${pathOf('contact', lang)}">${esc(L(U.contact))}</a></div></div><div class="art" aria-hidden="true" style="color:var(--sage)">${coral({ id: 'nt-cr-' + lang })}</div></div></section>
+<section class="section rule-top"><div class="wrap visit"><div><h2>${esc(L(T('想看看二樓？')))}</h2><p class="lede">${esc(L(T('先聯絡我們確認開放時段，再安排這次參觀。')))}</p><div class="hero-links" style="margin-top:1.5rem"><a class="btn btn-solid" href="${landHref}">${ICON.phone}${esc(L(U.call))}</a><a class="btn btn-line" href="${pathOf('contact', lang)}">${esc(L(U.contact))}</a></div></div><div class="art" aria-hidden="true" style="color:var(--sage)">${coral({ id: 'nt-cr-' + lang })}</div></div></section>
 </div>` });
 }
 
@@ -275,7 +281,7 @@ ${f('cp-feed', T('飼養設備與餵食'), false, 'textarea')}${f('cp-care', T('
 <div class="form-msg" data-kind="error" data-composer-error hidden role="alert"></div>
 <div class="hero-links"><button class="btn btn-solid" type="submit">${esc(L(T('產生洽詢訊息')))}</button><button class="btn btn-line" type="reset">${esc(L(T('清除重填')))}</button></div>
 <div data-composer-result hidden><div class="field"><label for="cp-out-text">${esc(L(T('洽詢訊息（可自行修改）')))}</label><textarea id="cp-out-text" rows="10"></textarea></div>
-<div class="hero-links"><button class="btn btn-solid" type="button" data-use-composer>${esc(L(T('用這段訊息送給門市', 'Send this message to the shop', 'このメッセージを店に送る')))}</button><button class="btn btn-line" type="button" data-copy-from="cp-out-text">${esc(L(T('複製訊息')))}</button><a class="btn btn-line" data-line hidden href="#" rel="noopener">${esc(L(U.line))}</a><a class="btn btn-line" href="${telHref}" data-tel>${esc(L(U.call))}</a></div>
+<div class="hero-links"><button class="btn btn-solid" type="button" data-use-composer>${esc(L(T('用這段訊息送給門市', 'Send this message to the shop', 'このメッセージを店に送る')))}</button><button class="btn btn-line" type="button" data-copy-from="cp-out-text">${esc(L(T('複製訊息')))}</button><a class="btn btn-line" data-line hidden href="#" rel="noopener">${esc(L(U.line))}</a><a class="btn btn-line" href="${landHref}">${esc(L(U.call))}</a></div>
 <p class="small">${esc(L(T('複製後請貼到你選擇的管道送出。此訊息尚非預約成立，須待門市評估並回覆確認。')))}</p></div>
 </form></div></div></section>
 <section class="section zone-paper"><div class="wrap two-col"><div><h2>${esc(L(T('或直接在這裡送給門市')))}</h2></div><div>${inquiryForm(lang, '寄宿')}
@@ -341,7 +347,7 @@ function products(lang) {
 <div class="body"><ul data-list-items></ul><p class="empty" data-list-empty>${esc(L(CLIENT.listEmpty))}</p>
 <div data-list-actions hidden><div class="field"><label for="list-msg">${esc(L(T('要傳給門市的訊息（可修改）', 'Message to send (you can edit it)', '送るメッセージ（編集できます）')))}</label><textarea id="list-msg" rows="7"></textarea></div>
 <div class="how" data-line-how hidden><strong>${esc(L(T('還沒有送出', 'Not sent yet', 'まだ送信されていません')))}</strong>${esc(L(CLIENT.lineNote))}</div><div class="how" data-noline-how>${esc(L(CLIENT.noLine))}</div>
-<div class="hero-links" style="margin-bottom:1.5rem"><a class="btn btn-solid" data-line-send hidden href="#" rel="noopener">${esc(L(CLIENT.openLine))}</a><button class="btn btn-line" type="button" data-copy-from="list-msg">${esc(L(CLIENT.copyMsg))}</button><a class="btn btn-line" href="${telHref}" data-tel>${esc(L(U.call))}</a></div>
+<div class="hero-links" style="margin-bottom:1.5rem"><a class="btn btn-solid" data-line-send hidden href="#" rel="noopener">${esc(L(CLIENT.openLine))}</a><button class="btn btn-line" type="button" data-copy-from="list-msg">${esc(L(CLIENT.copyMsg))}</button><a class="btn btn-line" href="${landHref}">${esc(L(U.call))}</a></div>
 <details><summary class="btn btn-quiet">${esc(L(CLIENT.sendWeb))}</summary>${inquiryForm(lang, '商品', 'lq').replace('data-inquiry-form', 'data-inquiry-form data-with-list')}</details>
 <p style="margin-top:1.5rem"><button class="btn btn-quiet" type="button" data-clear-list>${esc(L(CLIENT.clear))}</button></p></div></div></dialog>` });
 }
@@ -384,7 +390,7 @@ ${lang !== 'zh' ? `<div class="note" style="margin-top:1.5rem"><strong class="t"
 <dt>${esc(L(U.hours))}</dt><dd data-s="營業時間">${esc(D['營業時間'])}</dd>
 <dt>${esc(L(U.pharmacistHours))}</dt><dd data-s="藥師服務時段" data-empty="${esc(L(T('確認後公告')))}">${esc(L(T('確認後公告')))}</dd>
 <dt>${esc(L(U.upstairsHours))}</dt><dd data-s="二樓開放時段" data-empty="${esc(L(T('確認後公告')))}">${esc(L(T('確認後公告')))}</dd>
-<dt>${esc(L(U.phone))}</dt><dd><a href="${telHref}" data-tel data-s="電話">${esc(D['電話'])}</a></dd>
+<dt>${esc(L(U.phone))}</dt><dd>${phonePair(lang)}</dd>
 <div data-if="交通方式" hidden><dt>${esc(L(T('交通方式', 'Getting here', 'アクセス')))}</dt><dd data-s="交通方式" style="white-space:pre-line"></dd></div>
 <dt>${esc(L(U.follow))}</dt><dd><a data-href="Instagram連結" href="${D['Instagram連結']}" rel="noopener">Instagram ↗</a>　<a data-href="Threads連結" href="${D['Threads連結']}" rel="noopener">Threads ↗</a><span data-if="Facebook連結" hidden>　<a data-href="Facebook連結" href="#" rel="noopener">Facebook ↗</a></span></dd></dl>
 <p style="margin-top:1.5rem"><a class="btn btn-line" href="${mapHref}" data-map rel="noopener">${ICON.pin}${esc(L(T('開啟 Google Maps 導航', 'Open in Google Maps', 'Googleマップで開く')))}</a></p></div></div></section>
