@@ -1,0 +1,14 @@
+# Cloudflare Pages 設定（正式部署前請把 KV id 換成自己的；Secrets 用 `wrangler pages secret put` 設定，不寫在這裡）
+name = "jijia-pharmacy"
+pages_build_output_dir = "site"
+compatibility_date = "2024-11-01"
+
+[[kv_namespaces]]
+binding = "JIJIA_KV"
+id = "00000000000000000000000000000000"
+
+[vars]
+FIREBASE_PROJECT_ID = "jijia2026"
+# firestore＝正式（需設定 FIREBASE_SERVICE_ACCOUNT secret）；kv＝獨立預覽環境，不碰正式資料
+DATA_BACKEND = "kv"
+ALLOWED_ORIGINS = ""

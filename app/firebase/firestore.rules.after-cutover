@@ -1,0 +1,16 @@
+rules_version = '2';
+
+// 吉佳藥局官網｜Firestore 安全規則（新版上線、舊網站下線之後才部署）
+// 新版網站與後台都透過 Cloudflare 上的資料介面（服務帳戶）讀寫，不再從瀏覽器直接存取 Firestore。
+// 所以這裡把瀏覽器端的讀寫全部關閉，只保留「管理員讀自己的名單」給登入檢查用。
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /admins/{uid} {
+      allow get: if request.auth != null && request.auth.uid == uid;
+      allow list, write: if false;
+    }
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

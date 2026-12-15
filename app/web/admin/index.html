@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>吉佳藥局｜管理後台</title>
+<link rel="icon" href="/assets/favicon-64.png" type="image/png">
+<link rel="stylesheet" href="/fonts/fonts.css?v=__V__">
+<link rel="stylesheet" href="/admin/admin.css?v=__V__">
+<script type="module" src="/admin/admin.js?v=__V__"></script>
+</head>
+<body>
+<a class="skip" href="#view">跳到主要內容</a>
+<main id="login" class="login">
+  <div class="login-card">
+    <img src="/assets/brand-mark-72.webp" alt="" width="48" height="50">
+    <h1>吉佳藥局 管理後台</h1>
+    <p>請用已加入管理員名單的 Google 帳號登入。</p>
+    <button class="btn btn-solid" type="button" id="signin">使用 Google 帳號登入</button>
+    <p class="msg" id="login-msg" role="alert" hidden></p>
+  </div>
+</main>
+<div id="app" class="shell" hidden>
+  <header class="top">
+    <button class="menu" type="button" aria-expanded="false" aria-controls="side">選單</button>
+    <b class="title">吉佳藥局 管理後台</b>
+    <span class="who" id="who"></span>
+    <a class="btn btn-line sm" href="/" target="_blank" rel="noopener">看網站</a>
+    <button class="btn btn-line sm" type="button" id="signout">登出</button>
+  </header>
+  <nav class="side" id="side" aria-label="後台選單"><ul id="nav"></ul></nav>
+  <main id="view" class="view" tabindex="-1"></main>
+</div>
+<dialog id="dlg" class="dlg" aria-labelledby="dlg-title"><div class="dlg-head"><h2 id="dlg-title"></h2><button class="btn btn-quiet" type="button" id="dlg-close">關閉</button></div><div class="dlg-body" id="dlg-body"></div></dialog>
+<div id="toast" class="toast" role="status" hidden></div>
+</body>
+</html>

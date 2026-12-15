@@ -1,0 +1,6 @@
+# 本機開發用（複製成 .dev.vars；不要提交到 Git）
+PREVIEW_SECRET=請換成至少32字元的隨機字串
+# 正式環境才需要：Firebase 服務帳戶金鑰 JSON（整段貼成一行）
+# FIREBASE_SERVICE_ACCOUNT={"type":"service_account",...}
+# 選用：Cloudflare Turnstile 防機器人
+# TURNSTILE_SECRET=

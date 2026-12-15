@@ -1,0 +1,1430 @@
+{
+ "members": [
+  {
+   "visible": true,
+   "reviewed": true,
+   "publishAt": "",
+   "unpublishAt": "",
+   "createdAt": "2026-12-15T12:00:00.000Z",
+   "updatedAt": "2026-12-15T12:00:00.000Z",
+   "updatedBy": "seed",
+   "id": "jidu",
+   "slug": "jidu",
+   "name": "吉多",
+   "role": "董事長",
+   "order": 10,
+   "autoplay": true,
+   "intro": "白色蓬鬆的毛、圓圓的臉，就是我們的貓咪董事長吉多。趴在軟墊上的模樣，也很有董事長的架勢。",
+   "translations": {
+    "en": {
+     "name": "Jiduo",
+     "role": "Chairman",
+     "intro": "With fluffy white fur and a round face, Chairman Jiduo looks every bit the part, even when stretched out on a cushion.",
+     "reviewed": true
+    },
+    "ja": {
+     "name": "ジードゥオ",
+     "role": "会長",
+     "intro": "ふわふわの白い毛と丸い顔が目印のジードゥオ会長。クッションに寝そべる姿にも、どこか貫禄があります。",
+     "reviewed": true
+    }
+   },
+   "photos": [
+    {
+     "src": "assets/jidu.jpg",
+     "w": 1536,
+     "h": 864,
+     "alt": {
+      "zh": "吉多趴在坐墊上",
+      "en": "Jiduo lying on a cushion",
+      "ja": "クッションの上でくつろぐジードゥオ"
+     }
+    },
+    {
+     "src": "assets/jidu-sitting.jpg",
+     "w": 1536,
+     "h": 864,
+     "alt": {
+      "zh": "吉多坐在椅子旁",
+      "en": "Jiduo sitting beside a chair",
+      "ja": "椅子のそばに座るジードゥオ"
+     }
+    },
+    {
+     "src": "assets/jidu-sofa.jpg",
+     "w": 864,
+     "h": 1536,
+     "alt": {
+      "zh": "吉多在沙發上休息",
+      "en": "Jiduo resting on the sofa",
+      "ja": "ソファで休むジードゥオ"
+     }
+    }
+   ]
+  },
+  {
+   "visible": true,
+   "reviewed": true,
+   "publishAt": "",
+   "unpublishAt": "",
+   "createdAt": "2026-12-15T12:00:00.000Z",
+   "updatedAt": "2026-12-15T12:00:00.000Z",
+   "updatedBy": "seed",
+   "id": "xiduo",
+   "slug": "xiduo",
+   "name": "喜多",
+   "role": "經理",
+   "order": 20,
+   "autoplay": true,
+   "intro": "一身虎斑紋、明亮的眼睛，這位是吉佳的貓咪經理喜多。從照片裡認識牠，也看看牠自在休息的日常。",
+   "translations": {
+    "en": {
+     "name": "Xiduo",
+     "role": "Manager",
+     "intro": "Meet Manager Xiduo, a bright-eyed tabby. These photos catch Xiduo off duty and taking life at an easy pace.",
+     "reviewed": true
+    },
+    "ja": {
+     "name": "シードゥオ",
+     "role": "マネージャー",
+     "intro": "くっきりした縞模様と明るい瞳が特徴のシードゥオ。写真で、マネージャーののんびりした日常をのぞいてみてください。",
+     "reviewed": true
+    }
+   },
+   "photos": [
+    {
+     "src": "assets/xiduo.jpg",
+     "w": 864,
+     "h": 1536,
+     "alt": {
+      "zh": "喜多坐在花朵床單上",
+      "en": "Xiduo sitting on floral bedding",
+      "ja": "花柄のシーツの上に座るシードゥオ"
+     }
+    },
+    {
+     "src": "assets/xiduo-window.jpg",
+     "w": 1152,
+     "h": 1536,
+     "alt": {
+      "zh": "喜多在窗邊看向鏡頭",
+      "en": "Xiduo looking at the camera by a window",
+      "ja": "窓辺でカメラを見るシードゥオ"
+     }
+    },
+    {
+     "src": "assets/xiduo-closeup.jpg",
+     "w": 1152,
+     "h": 1536,
+     "alt": {
+      "zh": "喜多抬頭的近照",
+      "en": "Close-up of Xiduo looking up",
+      "ja": "顔を上げたシードゥオのアップ"
+     }
+    },
+    {
+     "src": "assets/xiduo-rest.jpg",
+     "w": 864,
+     "h": 1536,
+     "alt": {
+      "zh": "喜多蓋著被子休息",
+      "en": "Xiduo resting under a blanket",
+      "ja": "毛布に入って休むシードゥオ"
+     }
+    }
+   ]
+  },
+  {
+   "visible": true,
+   "reviewed": true,
+   "publishAt": "",
+   "unpublishAt": "",
+   "createdAt": "2026-12-15T12:00:00.000Z",
+   "updatedAt": "2026-12-15T12:00:00.000Z",
+   "updatedBy": "seed",
+   "id": "lulu",
+   "slug": "lulu",
+   "name": "嚕嚕",
+   "role": "店長",
+   "order": 30,
+   "autoplay": true,
+   "intro": "戴著藍色項圈、抬頭看向鏡頭的嚕嚕，是大家熟悉的貓咪店長，也是吉佳親切的一面。",
+   "translations": {
+    "en": {
+     "name": "Lulu",
+     "role": "Store manager",
+     "intro": "Blue collar on and face tilted toward the camera, Lulu is our much-loved cat store manager and a friendly face at Jijia.",
+     "reviewed": true
+    },
+    "ja": {
+     "name": "ルル",
+     "role": "店長",
+     "intro": "青い首輪をつけてカメラを見上げるルルは、皆さまにおなじみの猫店長。吉佳の親しみやすさを伝える存在です。",
+     "reviewed": true
+    }
+   },
+   "photos": [
+    {
+     "src": "assets/lulu-portrait.jpg",
+     "w": 864,
+     "h": 1536,
+     "alt": {
+      "zh": "嚕嚕戴著藍色項圈",
+      "en": "Lulu wearing a blue collar",
+      "ja": "青い首輪をつけたルル"
+     }
+    },
+    {
+     "src": "assets/lulu-nap.jpg",
+     "w": 1536,
+     "h": 796,
+     "alt": {
+      "zh": "嚕嚕午睡時光",
+      "en": "Lulu at nap time",
+      "ja": "お昼寝中のルル"
+     }
+    },
+    {
+     "src": "assets/lulu-sun.jpg",
+     "w": 864,
+     "h": 1536,
+     "alt": {
+      "zh": "陽光下的嚕嚕",
+      "en": "Lulu in the sunshine",
+      "ja": "日なたのルル"
+     }
+    },
+    {
+     "src": "assets/lulu-curious.jpg",
+     "w": 1536,
+     "h": 864,
+     "alt": {
+      "zh": "嚕嚕好奇地看向鏡頭",
+      "en": "Lulu looking curiously at the camera",
+      "ja": "興味津々でカメラを見るルル"
+     }
+    }
+   ]
+  }
+ ],
+ "products": [
+  {
+   "visible": true,
+   "reviewed": true,
+   "publishAt": "",
+   "unpublishAt": "",
+   "createdAt": "2026-12-15T12:00:00.000Z",
+   "updatedAt": "2026-12-15T12:00:00.000Z",
+   "updatedBy": "seed",
+   "id": "legacy-1f-01",
+   "code": "1F-01",
+   "floor": "1F",
+   "category": "保健食品",
+   "name": "日常營養補充",
+   "brand": "",
+   "summary": "維生素、礦物質等營養補充類別，從飲食習慣與個人需求開始了解。",
+   "spec": "",
+   "species": "",
+   "status": "",
+   "price": "",
+   "notice": "可先準備現有保健品清單、飲食狀況與用藥資訊，由藥師協助說明成分及標示。實際品牌與品項請洽門市。保健食品不能取代均衡飲食、藥物或醫療。",
+   "images": [],
+   "featured": true,
+   "inquirable": true,
+   "order": 10,
+   "translations": {
+    "en": {
+     "name": "Everyday nutritional supplements",
+     "category": "Supplements",
+     "summary": "Explore vitamins and minerals with your eating habits and individual needs in mind.",
+     "notice": "Bring a list of supplements and medicines you take and tell the pharmacist about your diet. They can explain ingredients and labels. Ask the store about brands and products. Supplements cannot replace a balanced diet, medication or medical care.",
+     "reviewed": true
+    },
+    "ja": {
+     "name": "毎日の栄養補給",
+     "category": "健康食品",
+     "summary": "食生活やご希望に合わせて、ビタミンやミネラルなどの栄養補給についてご案内します。",
+     "notice": "お使いの健康食品とお薬、普段の食生活をお伝えいただければ、薬剤師が成分と表示をご説明します。取り扱いは店頭にご確認ください。健康食品は食事、お薬、医療の代わりにはなりません。",
+     "reviewed": true
+    }
+   }
+  },
+  {
+   "visible": true,
+   "reviewed": true,
+   "publishAt": "",
+   "unpublishAt": "",
+   "createdAt": "2026-12-15T12:00:00.000Z",
+   "updatedAt": "2026-12-15T12:00:00.000Z",
+   "updatedBy": "seed",
+   "id": "legacy-1f-02",
+   "code": "1F-02",
+   "floor": "1F",
+   "category": "保健食品",
+   "name": "生活保健選物",
+   "brand": "",
+   "summary": "益生菌、魚油等常見保健品類別，認識成分、劑型與日常補充方式。",
+   "spec": "",
+   "species": "",
+   "status": "",
+   "price": "",
+   "notice": "比較產品時，可留意每份含量、成分標示、保存方式及食用建議。若有用藥或特殊需求，請先與藥師討論。",
+   "images": [],
+   "featured": true,
+   "inquirable": true,
+   "order": 20,
+   "translations": {
+    "en": {
+     "name": "Everyday wellness products",
+     "category": "Supplements",
+     "summary": "Learn about ingredients, forms and everyday use of common supplements such as probiotics and fish oil.",
+     "notice": "Compare serving sizes, ingredients, storage instructions and suggested use. If you take medication or have specific needs, speak with a pharmacist first.",
+     "reviewed": true
+    },
+    "ja": {
+     "name": "暮らしの健康食品",
+     "category": "健康食品",
+     "summary": "乳酸菌や魚油などの健康食品について、成分、形状、取り入れ方をご案内します。",
+     "notice": "1回分の量、成分表示、保存方法、摂取の目安をご確認ください。服薬中の方や個別のご事情がある方は薬剤師にご相談ください。",
+     "reviewed": true
+    }
+   }
+  },
+  {
+   "visible": true,
+   "reviewed": true,
+   "publishAt": "",
+   "unpublishAt": "",
+   "createdAt": "2026-12-15T12:00:00.000Z",
+   "updatedAt": "2026-12-15T12:00:00.000Z",
+   "updatedBy": "seed",
+   "id": "legacy-1f-03",
+   "code": "1F-03",
+   "floor": "1F",
+   "category": "居家醫材",
+   "name": "居家量測與照護",
+   "brand": "",
+   "summary": "血壓計、體溫計與日常照護用品，讓居家使用更容易上手。",
+   "spec": "",
+   "species": "",
+   "status": "",
+   "price": "",
+   "notice": "選購時可告訴我們使用對象、操作需求與預算；品項、規格、耗材及售後服務依實際產品確認。",
+   "images": [],
+   "featured": true,
+   "inquirable": true,
+   "order": 30,
+   "translations": {
+    "en": {
+     "name": "Home monitoring and care",
+     "category": "Home medical devices",
+     "summary": "Blood pressure monitors, thermometers and care supplies for everyday use at home.",
+     "notice": "Tell us who will use the device, what they need and the budget. Models, specifications, consumables and after-sales service depend on the product.",
+     "reviewed": true
+    },
+    "ja": {
+     "name": "家庭での測定・ケア用品",
+     "category": "在宅医療機器",
+     "summary": "家庭で使える血圧計、体温計、日常のケア用品をご案内します。",
+     "notice": "使用される方、操作の希望、ご予算をお聞かせください。品目、仕様、消耗品、購入後のサポートは商品ごとにご確認ください。",
+     "reviewed": true
+    }
+   }
+  },
+  {
+   "visible": true,
+   "reviewed": true,
+   "publishAt": "",
+   "unpublishAt": "",
+   "createdAt": "2026-12-15T12:00:00.000Z",
+   "updatedAt": "2026-12-15T12:00:00.000Z",
+   "updatedBy": "seed",
+   "id": "legacy-2f-01",
+   "code": "2F-01",
+   "floor": "2F",
+   "category": "爬蟲飼養",
+   "name": "飼養環境與設備",
+   "brand": "",
+   "summary": "缸體、溫濕度量測、照明與環境用品，依飼養物種討論配置需求。",
+   "spec": "",
+   "species": "",
+   "status": "",
+   "price": "",
+   "notice": "提供物種、個體尺寸、現有缸體與設備照片，有助於討論適合的配置。可供品項與設備規格請先確認。",
+   "images": [],
+   "featured": true,
+   "inquirable": true,
+   "order": 110,
+   "translations": {
+    "en": {
+     "name": "Habitats and equipment",
+     "category": "Reptile care",
+     "summary": "Discuss enclosures, temperature and humidity monitoring, lighting and furnishings for your species.",
+     "notice": "Share the species, size of the animal and photos of its current setup so we can discuss suitable equipment. Check available models and specifications with us.",
+     "reviewed": true
+    },
+    "ja": {
+     "name": "飼育環境と設備",
+     "category": "爬虫類の飼育",
+     "summary": "飼育する種類に合わせて、ケージ、温湿度計、照明、環境づくりの用品をご案内します。",
+     "notice": "種類、個体の大きさ、現在のケージや設備の写真をお知らせください。適した組み合わせや取り扱い品、仕様についてご相談いただけます。",
+     "reviewed": true
+    }
+   }
+  },
+  {
+   "visible": true,
+   "reviewed": true,
+   "publishAt": "",
+   "unpublishAt": "",
+   "createdAt": "2026-12-15T12:00:00.000Z",
+   "updatedAt": "2026-12-15T12:00:00.000Z",
+   "updatedBy": "seed",
+   "id": "legacy-2f-02",
+   "code": "2F-02",
+   "floor": "2F",
+   "category": "爬蟲飼養",
+   "name": "UVB、加熱與溫濕度管理",
+   "brand": "",
+   "summary": "照明、加熱與溫濕度量測類別，依物種的環境需求討論配置。",
+   "spec": "",
+   "species": "",
+   "status": "",
+   "price": "",
+   "notice": "電氣設備請依產品說明安裝並注意用電安全。可供品項與規格請先洽詢。",
+   "images": [],
+   "featured": false,
+   "inquirable": true,
+   "order": 120,
+   "translations": {
+    "en": {
+     "name": "UVB, heating and climate control",
+     "category": "Reptile care",
+     "summary": "Explore lighting, heating and monitoring equipment for the environmental needs of your species.",
+     "notice": "Follow the manufacturer’s installation and electrical safety instructions. Ask us about available products and specifications.",
+     "reviewed": true
+    },
+    "ja": {
+     "name": "UVB・保温・温湿度管理",
+     "category": "爬虫類の飼育",
+     "summary": "種類ごとの環境に合わせた照明、保温、温湿度測定をご案内します。",
+     "notice": "電気機器は製品の説明に従って安全に設置してください。品目や仕様はお問い合わせください。",
+     "reviewed": true
+    }
+   }
+  },
+  {
+   "visible": true,
+   "reviewed": true,
+   "publishAt": "",
+   "unpublishAt": "",
+   "createdAt": "2026-12-15T12:00:00.000Z",
+   "updatedAt": "2026-12-15T12:00:00.000Z",
+   "updatedBy": "seed",
+   "id": "legacy-2f-03",
+   "code": "2F-03",
+   "floor": "2F",
+   "category": "造景材料",
+   "name": "底材與造景材料",
+   "brand": "",
+   "summary": "底材、躲藏物與造景素材類別，搭配飼養與展示需求挑選。",
+   "spec": "",
+   "species": "",
+   "status": "",
+   "price": "",
+   "notice": "材質與適用物種不同，建議先提供物種與缸體尺寸再討論。",
+   "images": [],
+   "featured": false,
+   "inquirable": true,
+   "order": 130,
+   "translations": {
+    "en": {
+     "name": "Substrates and habitat materials",
+     "category": "Habitat materials",
+     "summary": "Browse substrates, hides and habitat materials for your enclosure or display.",
+     "notice": "Suitable materials vary by species. Tell us which animal you keep and the size of its enclosure.",
+     "reviewed": true
+    },
+    "ja": {
+     "name": "床材と造景素材",
+     "category": "造景素材",
+     "summary": "飼育や展示に合わせて選べる床材、シェルター、造景用の素材です。",
+     "notice": "種類によって適した素材が異なります。生きものの種類とケージの寸法をお知らせください。",
+     "reviewed": true
+    }
+   }
+  },
+  {
+   "visible": true,
+   "reviewed": true,
+   "publishAt": "",
+   "unpublishAt": "",
+   "createdAt": "2026-12-15T12:00:00.000Z",
+   "updatedAt": "2026-12-15T12:00:00.000Z",
+   "updatedBy": "seed",
+   "id": "legacy-2f-04",
+   "code": "2F-04",
+   "floor": "2F",
+   "category": "節肢與昆蟲",
+   "name": "昆蟲與節肢動物用品",
+   "brand": "",
+   "summary": "節肢動物與昆蟲飼養所需的容器、底材與日常用品類別。",
+   "spec": "",
+   "species": "",
+   "status": "",
+   "price": "",
+   "notice": "涉及活體的項目須先確認適用法規與來源，詳情請洽門市。",
+   "images": [],
+   "featured": false,
+   "inquirable": true,
+   "order": 140,
+   "translations": {
+    "en": {
+     "name": "Insect and arthropod supplies",
+     "category": "Insects and other arthropods",
+     "summary": "Containers, substrates and everyday care supplies for insects and other arthropods.",
+     "notice": "For any inquiry involving live animals, we first check the applicable rules and the animal’s origin. Please contact the store.",
+     "reviewed": true
+    },
+    "ja": {
+     "name": "昆虫・節足動物の飼育用品",
+     "category": "昆虫・節足動物",
+     "summary": "昆虫やそのほかの節足動物の飼育に使う容器、床材、日用品です。",
+     "notice": "生体に関するご相談では、適用される法令と由来を事前に確認します。詳しくは店舗にお問い合わせください。",
+     "reviewed": true
+    }
+   }
+  },
+  {
+   "visible": true,
+   "reviewed": true,
+   "publishAt": "",
+   "unpublishAt": "",
+   "createdAt": "2026-12-15T12:00:00.000Z",
+   "updatedAt": "2026-12-15T12:00:00.000Z",
+   "updatedBy": "seed",
+   "id": "legacy-2f-05",
+   "code": "2F-05",
+   "floor": "2F",
+   "category": "服務",
+   "name": "特寵寄宿安排",
+   "brand": "",
+   "summary": "出門前，為你的爬蟲與特殊寵物，先安排一份安心的照護計畫。",
+   "spec": "",
+   "species": "",
+   "status": "",
+   "price": "",
+   "notice": "請提供物種、數量、入住與接回日期、餵食習慣及特殊照護需求。是否可接待與費用，經門市確認後另行回覆；洽詢不等於預約成立。",
+   "images": [],
+   "featured": true,
+   "inquirable": true,
+   "order": 150,
+   "translations": {
+    "en": {
+     "name": "Exotic pet boarding",
+     "category": "Services",
+     "summary": "Plan care for your reptile or other exotic pet before you travel.",
+     "notice": "Tell us the species, number of animals, dates, feeding routine and special care needs. The store will confirm availability and fees. An inquiry alone does not reserve a place.",
+     "reviewed": true
+    },
+    "ja": {
+     "name": "エキゾチックアニマルのお預かり",
+     "category": "サービス",
+     "summary": "お出かけ前に、爬虫類やエキゾチックアニマルのお世話についてご相談ください。",
+     "notice": "種類、個体数、お預け・お迎えの日程、食事、お世話の注意点をお知らせください。可否と料金は確認後にご案内します。ご相談の時点では予約は確定しません。",
+     "reviewed": true
+    }
+   }
+  },
+  {
+   "visible": true,
+   "reviewed": true,
+   "publishAt": "",
+   "unpublishAt": "",
+   "createdAt": "2026-12-15T12:00:00.000Z",
+   "updatedAt": "2026-12-15T12:00:00.000Z",
+   "updatedBy": "seed",
+   "id": "legacy-2f-06",
+   "code": "2F-06",
+   "floor": "2F",
+   "category": "服務",
+   "name": "生態造景與標本",
+   "brand": "",
+   "summary": "探索雨林造景與生物標本陳列，為空間加入值得細看的自然細節。",
+   "spec": "",
+   "species": "",
+   "status": "",
+   "price": "",
+   "notice": "造景可先提供預定尺寸、空間照片與展示需求；標本作品須確認來源合法性，可參觀內容請依現場展示及最新消息確認。",
+   "images": [],
+   "featured": true,
+   "inquirable": true,
+   "order": 160,
+   "translations": {
+    "en": {
+     "name": "Habitat design and specimens",
+     "category": "Services",
+     "summary": "Explore rainforest habitats and natural history displays that invite a closer look.",
+     "notice": "For habitat work, share dimensions, photos and display goals. Specimen projects require a lawful source. Check in-store displays and news to see what you can visit.",
+     "reviewed": true
+    },
+    "ja": {
+     "name": "生態造景・生物標本",
+     "category": "サービス",
+     "summary": "熱帯雨林の造景や生物標本の展示で、じっくり観察したくなる自然の表情を取り入れます。",
+     "notice": "造景は寸法、写真、ご希望をお知らせください。標本は適法な由来を確認します。見学できる作品は店頭と最新のお知らせをご確認ください。",
+     "reviewed": true
+    }
+   }
+  }
+ ],
+ "settings": [
+  {
+   "id": "site",
+   "values": {},
+   "translations": {},
+   "updatedAt": "2026-12-15T12:00:00.000Z"
+  },
+  {
+   "id": "home",
+   "values": {
+    "showFloors": true,
+    "showMembers": true,
+    "showZukan": true,
+    "showProducts": true,
+    "showNews": true
+   },
+   "translations": {},
+   "updatedAt": "2026-12-15T12:00:00.000Z"
+  }
+ ],
+ "species": [
+  {
+   "visible": true,
+   "reviewed": true,
+   "publishAt": "",
+   "unpublishAt": "",
+   "createdAt": "2026-12-15T12:00:00.000Z",
+   "updatedAt": "2026-12-15T12:00:00.000Z",
+   "updatedBy": "seed",
+   "id": "leopard-gecko",
+   "slug": "leopard-gecko",
+   "name": "豹紋守宮",
+   "scientificName": "Eublepharis macularius",
+   "group": "爬蟲類",
+   "family": "瞼虎科　Eublepharidae",
+   "intro": "豹紋守宮來自巴基斯坦、阿富汗一帶的乾燥岩石地區，黃底黑斑的花紋是名字的由來。和多數壁虎不同，牠們有可以開闔的眼瞼，腳趾也沒有吸附用的趾墊，是貼著地面生活的守宮。",
+   "origin": "分布於阿富汗東部、巴基斯坦、印度西北部與尼泊爾一帶；伊朗是否有野生族群目前尚未確認。",
+   "habitat": "棲息在乾燥至半乾燥的荒漠、乾草原、灌叢與岩石地帶，最高可分布到海拔約 2,500 公尺。",
+   "diet": "以節肢動物為食，野外會捕食蠍子、蜈蚣、蜘蛛與甲蟲等。",
+   "size": "全長約 22 公分，少數個體可達 25 公分左右。",
+   "behavior": "夜行性，白天躲在石塊下或洞穴裡，遇到危險時可以自行斷尾。蛋的孵化溫度會決定幼體的性別。",
+   "conservation": "IUCN 無危 LC（2019 年評估，2021 年公布）；未列入 CITES 附錄。",
+   "images": [],
+   "order": 10,
+   "sources": [
+    {
+     "title": "The Reptile Database – Eublepharis macularius",
+     "url": "https://reptile-database.reptarium.cz/Eublepharis/macularius",
+     "checkedAt": "2026-12-15"
+    },
+    {
+     "title": "IUCN Red List – Eublepharis macularius (Common Leopard Gecko), e.T164745A1072324",
+     "url": "https://www.iucnredlist.org/species/164745/1072324",
+     "checkedAt": "2026-12-15"
+    },
+    {
+     "title": "Animal Diversity Web – Eublepharis macularius",
+     "url": "https://animaldiversity.org/accounts/Eublepharis_macularius",
+     "checkedAt": "2026-12-15"
+    },
+    {
+     "title": "WWF Responsible Pet Guide – Leopard gecko",
+     "url": "https://www.worldwildlife.org/our-work/wildlife/wildlife-crime/responsible-pet-guide/assessed-exotic-species/leopard-gecko/",
+     "checkedAt": "2026-12-15"
+    },
+    {
+     "title": "EUR-Lex – Commission Regulation (EU) 2023/966 (annex of CITES-listed species)",
+     "url": "https://eur-lex.europa.eu/eli/reg/2023/966/oj/eng",
+     "checkedAt": "2026-12-15"
+    },
+    {
+     "title": "Earth Negotiations Bulletin – CITES CoP20 summary report (23 Nov – 5 Dec 2025)",
+     "url": "https://enb.iisd.org/convention-international-trade-endangered-species-wild-fauna-flora-cites-cop20-summary",
+     "checkedAt": "2026-12-15"
+    },
+    {
+     "title": "Wikipedia (Japanese) – ヒョウモントカゲモドキ",
+     "url": "https://ja.wikipedia.org/wiki/%E3%83%92%E3%83%A7%E3%82%A6%E3%83%A2%E3%83%B3%E3%83%88%E3%82%AB%E3%82%B2%E3%83%A2%E3%83%89%E3%82%AD",
+     "checkedAt": "2026-12-15"
+    },
+    {
+     "title": "Taiwan Biodiversity Network – 豹紋守宮 Eublepharis macularius",
+     "url": "https://www.tbn.org.tw/taxa/0dd36779-5a40-4256-b635-b27731947149",
+     "checkedAt": "2026-12-15"
+    },
+    {
+     "title": "Wikipedia (Chinese) – 瞼虎屬 (family 睑虎科 Eublepharidae)",
+     "url": "https://zh.wikipedia.org/wiki/%E7%9D%91%E8%99%8E%E5%B1%9E",
+     "checkedAt": "2026-12-15"
+    }
+   ],
+   "unverified": [],
+   "translations": {
+    "en": {
+     "name": "Common leopard gecko",
+     "family": "Eublepharidae",
+     "intro": "The leopard gecko comes from the dry, rocky country of Pakistan, Afghanistan and neighbouring areas, and is named for its yellow skin with dark spots. Unlike most geckos it has movable eyelids and no sticky toe pads, so it lives on the ground rather than on walls.",
+     "origin": "Eastern Afghanistan, Pakistan, northwestern India and Nepal; whether it occurs in Iran is unconfirmed.",
+     "habitat": "Arid and semi-arid desert, dry grassland, scrub and rocky ground, up to about 2,500 m above sea level.",
+     "diet": "An arthropod hunter; in the wild it eats scorpions, centipedes, spiders and beetles.",
+     "size": "About 22 cm in total length; rarely up to about 25 cm.",
+     "behavior": "Nocturnal, sheltering under rocks or in burrows by day, and able to drop its tail to escape a predator. The temperature at which the eggs incubate determines the sex of the hatchlings.",
+     "conservation": "IUCN Least Concern (LC), assessed 2019 (published 2021); not listed in the CITES Appendices.",
+     "reviewed": true
+    },
+    "ja": {
+     "name": "ヒョウモントカゲモドキ",
+     "family": "Eublepharidae",
+     "intro": "ヒョウモントカゲモドキはパキスタンやアフガニスタン周辺の乾いた岩場に暮らすヤモリの仲間で、黄色い地色に黒い斑点が散るのが名前の由来です。多くのヤモリと違って動くまぶたを持ち、指先に吸着用の趾下薄板がないため、壁ではなく地面で暮らしています。",
+     "origin": "アフガニスタン東部、パキスタン、インド北西部、ネパールに分布します。イランに野生個体群がいるかどうかは確認されていません。",
+     "habitat": "乾燥〜半乾燥の荒れ地や草原、低木地、岩場に暮らし、標高およそ2,500 mの地域まで見られます。",
+     "diet": "節足動物を食べ、野生ではサソリやムカデ、クモ、甲虫などを捕らえます。",
+     "size": "全長約22 cm。まれに25 cmほどになる個体もいます。",
+     "behavior": "夜行性で、昼間は岩の下や巣穴に隠れ、危険を感じると尾を自切して逃げます。卵が育つときの温度によって、生まれる子の性別が決まります。",
+     "conservation": "IUCNレッドリスト：低懸念 LC（2019年評価、2021年公表）。CITES附属書には掲載されていません。",
+     "reviewed": true
+    }
+   }
+  },
+  {
+   "visible": true,
+   "reviewed": true,
+   "publishAt": "",
+   "unpublishAt": "",
+   "createdAt": "2026-12-15T12:00:00.000Z",
+   "updatedAt": "2026-12-15T12:00:00.000Z",
+   "updatedBy": "seed",
+   "id": "crested-gecko",
+   "slug": "crested-gecko",
+   "name": "睫角守宮",
+   "scientificName": "Correlophus ciliatus",
+   "group": "爬蟲類",
+   "family": "Diplodactylidae",
+   "intro": "睫角守宮的名字來自眼睛上方一排像睫毛的尖刺狀鱗片，從眼後延伸到背上的兩道鱗冠也是牠的特徵。牠在野外相當稀少，1990 年代才在新喀里多尼亞的松樹島重新被發現。",
+   "origin": "新喀里多尼亞特有種，只分布在大島（Grande Terre）南部與松樹島（Île des Pins）。",
+   "habitat": "棲息在海拔約 150–1,000 公尺的熱帶雨林，白天躲在靠近林床的茂密植被中休息。",
+   "diet": "雜食性，主要吃昆蟲、花蜜與果實，也會取食樹液等植物汁液。",
+   "size": "全長約 20 公分（吻肛長約 10–12 公分），體重約 30–35 公克。",
+   "behavior": "夜行性、半樹棲，夜裡在離地約 3 公尺以內的低層枝葉間覓食，能在枝條之間短距離跳躍。牠沒有可活動的眼瞼，會用舌頭舔眼睛保持清潔，受威脅時也會斷尾。",
+   "conservation": "IUCN 易危 VU（2017 年評估，2021 年公布，族群持續下降）；未列入 CITES 附錄。",
+   "images": [],
+   "order": 20,
+   "sources": [
+    {
+     "title": "The Reptile Database – Correlophus ciliatus",
+     "url": "https://reptile-database.reptarium.cz/Correlophus/ciliatus",
+     "checkedAt": "2026-12-15"
+    },
+    {
+     "title": "IUCN Red List – Correlophus ciliatus (Crested Gecko), e.T176173A123253756",
+     "url": "https://www.iucnredlist.org/species/176173/123253756",
+     "checkedAt": "2026-12-15"
+    },
+    {
+     "title": "Animal Diversity Web – Rhacodactylus ciliatus",
+     "url": "https://animaldiversity.org/accounts/Rhacodactylus_ciliatus",
+     "checkedAt": "2026-12-15"
+    },
+    {
+     "title": "BGSU Herpetarium – New Caledonian Crested Gecko",
+     "url": "https://www.bgsu.edu/arts-and-sciences/biological-sciences/facilities-and-resources/bgsu-herpetarium/animals/reptiles/new-caledonian-crested-gecko.html",
+     "checkedAt": "2026-12-15"
+    },
+    {
+     "title": "EUR-Lex – Commission Regulation (EU) 2023/966 (annex of CITES-listed species)",
+     "url": "https://eur-lex.europa.eu/eli/reg/2023/966/oj/eng",
+     "checkedAt": "2026-12-15"
+    },
+    {
+     "title": "Earth Negotiations Bulletin – CITES CoP20 summary report (23 Nov – 5 Dec 2025)",
+     "url": "https://enb.iisd.org/convention-international-trade-endangered-species-wild-fauna-flora-cites-cop20-summary",
+     "checkedAt": "2026-12-15"
+    },
+    {
+     "title": "Wikipedia (Japanese) – オウカンミカドヤモリ",
+     "url": "https://ja.wikipedia.org/wiki/%E3%82%AA%E3%82%A6%E3%82%AB%E3%83%B3%E3%83%9F%E3%82%AB%E3%83%89%E3%83%A4%E3%83%A2%E3%83%AA",
+     "checkedAt": "2026-12-15"
+    },
+    {
+     "title": "演化之聲 – 睫角守宮",
+     "url": "https://www.thesoundofevolution.com/post/_睫角守宮",
+     "checkedAt": "2026-12-15"
+    },
+    {
+     "title": "Wikipedia (Chinese) – 睫角守宮",
+     "url": "https://zh.wikipedia.org/wiki/%E7%9D%AB%E8%A7%92%E5%AE%88%E5%AE%AE",
+     "checkedAt": "2026-12-15"
+    }
+   ],
+   "unverified": [
+    "family_zh"
+   ],
+   "translations": {
+    "en": {
+     "name": "Crested gecko",
+     "family": "Diplodactylidae",
+     "intro": "The crested gecko is named for the fringe of spiny scales above its eyes, like eyelashes, and the two crests running from behind its eyes along its back. It is rare in the wild and was rediscovered on New Caledonia's Isle of Pines in the 1990s.",
+     "origin": "Endemic to New Caledonia, where it is known only from southern Grande Terre and the Isle of Pines (Île des Pins).",
+     "habitat": "Tropical rainforest at about 150–1,000 m elevation; by day it rests in dense vegetation close to the forest floor.",
+     "diet": "Omnivorous, eating mainly insects, nectar and fruit, as well as sap and other plant fluids.",
+     "size": "About 20 cm in total length (10–12 cm snout–vent), weighing about 30–35 g.",
+     "behavior": "Nocturnal and semi-arboreal, it forages in the lower canopy, usually within 3 m of the ground, and can jump short distances between branches. It has no movable eyelids and licks its eyes clean, and it can drop its tail when threatened.",
+     "conservation": "IUCN Vulnerable (VU), assessed 2017 (published 2021), with a decreasing population; not listed in the CITES Appendices.",
+     "reviewed": true
+    },
+    "ja": {
+     "name": "オウカンミカドヤモリ",
+     "family": "Diplodactylidae",
+     "intro": "オウカンミカドヤモリ（クレステッドゲッコー）は、目の上にまつげのように並ぶトゲ状のうろこと、目の後ろから背中へ続く2本の冠のようなうろこが特徴です。野生では数が少なく、1990年代にニューカレドニアのイル・デ・パン島で再発見されました。",
+     "origin": "ニューカレドニアの固有種で、グランドテール島南部とイル・デ・パン島にのみ分布します。",
+     "habitat": "標高約150〜1,000 mの熱帯雨林に生息し、昼間は林床近くの茂みの中で休んでいます。",
+     "diet": "雑食性で、主に昆虫や花の蜜、果実を食べ、樹液などの植物の汁も口にします。",
+     "size": "全長約20 cm（頭胴長約10〜12 cm）、体重は約30〜35 g。",
+     "behavior": "夜行性の半樹上性で、夜になると地上3 mほどまでの低い枝葉で餌を探し、枝から枝へ短く跳び移ることもあります。動くまぶたがないため舌で目をなめてきれいにし、襲われると尾を自切します。",
+     "conservation": "IUCNレッドリスト：危急 VU（2017年評価、2021年公表、個体数は減少傾向）。CITES附属書には掲載されていません。",
+     "reviewed": true
+    }
+   }
+  },
+  {
+   "visible": true,
+   "reviewed": true,
+   "publishAt": "",
+   "unpublishAt": "",
+   "createdAt": "2026-12-15T12:00:00.000Z",
+   "updatedAt": "2026-12-15T12:00:00.000Z",
+   "updatedBy": "seed",
+   "id": "ball-python",
+   "slug": "ball-python",
+   "name": "球蟒",
+   "scientificName": "Python regius",
+   "group": "爬蟲類",
+   "family": "蟒科　Pythonidae",
+   "intro": "球蟒是來自西非與中非的蟒蛇，英文又名 Royal python。遇到危險時，牠會把身體蜷成球狀、把頭藏在中間保護自己，這正是名字的由來。",
+   "origin": "分布於西非到中非，西起塞內加爾、甘比亞，東至南蘇丹與烏干達。",
+   "habitat": "生活在莽原草地、疏林與開墾後的農地，常待在地面或地下洞穴裡，多半離水源不遠。",
+   "diet": "幾乎只吃齧齒類，例如非洲大鼠、黑鼠與草鼠，以埋伏等待的方式捕獵，進食頻率不高。",
+   "size": "成體全長約 1–1.5 公尺，野外紀錄最長約 1.83 公尺；雌蛇通常比雄蛇大。",
+   "behavior": "主要在夜間與晨昏活動。受到威脅時會把身體捲成緊實的一團、把頭藏在中央，「球蟒」之名就是這麼來的。",
+   "conservation": "IUCN 無危 LC（2009 年評估，2010 年公布；IUCN 註明此評估需要更新）；列入 CITES 附錄 II。",
+   "images": [],
+   "order": 30,
+   "sources": [
+    {
+     "title": "The Reptile Database – Python regius",
+     "url": "https://reptile-database.reptarium.cz/Python/regius",
+     "checkedAt": "2026-12-15"
+    },
+    {
+     "title": "IUCN Red List – Python regius (Ball Python), e.T177562A7457411",
+     "url": "https://www.iucnredlist.org/species/177562/7457411",
+     "checkedAt": "2026-12-15"
+    },
+    {
+     "title": "Animal Diversity Web – Python regius",
+     "url": "https://animaldiversity.org/accounts/Python_regius",
+     "checkedAt": "2026-12-15"
+    },
+    {
+     "title": "Australian Government – List of CITES Species (2001), legislation.gov.au F2006B11595",
+     "url": "https://www.legislation.gov.au/F2006B11595/asmade/2001-11-29/text/original/epub/OEBPS/document_1/document_1.html",
+     "checkedAt": "2026-12-15"
+    },
+    {
+     "title": "EUR-Lex – Commission Regulation (EU) 2023/966 (annex of CITES-listed species)",
+     "url": "https://eur-lex.europa.eu/eli/reg/2023/966/oj/eng",
+     "checkedAt": "2026-12-15"
+    },
+    {
+     "title": "Wikipedia (Japanese) – ボールニシキヘビ",
+     "url": "https://ja.wikipedia.org/wiki/%E3%83%9C%E3%83%BC%E3%83%AB%E3%83%8B%E3%82%B7%E3%82%AD%E3%83%98%E3%83%93",
+     "checkedAt": "2026-12-15"
+    },
+    {
+     "title": "Wikipedia (Chinese) – 球蟒",
+     "url": "https://zh.wikipedia.org/wiki/%E7%90%83%E8%9F%92",
+     "checkedAt": "2026-12-15"
+    },
+    {
+     "title": "Taiwan Biodiversity Network – 蟒科 Pythonidae",
+     "url": "https://www.tbn.org.tw/taxa/39484a11-ce16-46b6-be24-81fc166ffc23",
+     "checkedAt": "2026-12-15"
+    }
+   ],
+   "unverified": [],
+   "translations": {
+    "en": {
+     "name": "Ball python",
+     "family": "Pythonidae",
+     "intro": "The ball python, also called the royal python, lives in the savannas and open woodlands of West and Central Africa. When it feels threatened it curls into a tight ball with its head tucked inside, which is how it got its name.",
+     "origin": "West and Central Africa, from Senegal and the Gambia east to South Sudan and Uganda.",
+     "habitat": "Savanna grassland, open forest and cleared farmland; it spends much of its time on the ground or in burrows, usually not far from water.",
+     "diet": "Feeds almost exclusively on rodents such as African giant rats, black rats and grass mice, which it catches by ambush; it eats infrequently.",
+     "size": "Adults are usually 1–1.5 m long, with wild records up to about 1.83 m; females are larger than males.",
+     "behavior": "Mainly active at night and around dawn and dusk. When threatened it coils into a tight ball with its head hidden in the middle, which gives the species its name.",
+     "conservation": "IUCN Least Concern (LC), assessed 2009 (published 2010; flagged by IUCN as needing an update); listed in CITES Appendix II.",
+     "reviewed": true
+    },
+    "ja": {
+     "name": "ボールニシキヘビ",
+     "family": "Pythonidae",
+     "intro": "ボールニシキヘビ（ボールパイソン）は西アフリカから中央アフリカのサバンナや疎林に暮らすニシキヘビの仲間で、英語ではロイヤルパイソンとも呼ばれます。危険を感じると頭を中に隠してボールのように丸まることが、名前の由来です。",
+     "origin": "西アフリカから中央アフリカにかけて分布し、西はセネガルやガンビアから東は南スーダン、ウガンダまで見られます。",
+     "habitat": "サバンナの草原や疎林、開墾された農地に暮らし、地上や地中の巣穴で過ごすことが多く、たいてい水辺からそう遠くない場所にいます。",
+     "diet": "ほぼネズミ類だけを食べ、アフリカの大型ネズミやクマネズミなどを待ち伏せで捕らえます。食事の頻度は高くありません。",
+     "size": "成体の全長はふつう1〜1.5 mで、野生では約1.83 mの記録もあります。メスのほうがオスより大きくなります。",
+     "behavior": "主に夜間や薄明薄暮の時間帯に活動します。危険を感じると体をきつく丸め、頭を中心に隠すため、「ボール」の名が付きました。",
+     "conservation": "IUCNレッドリスト：低懸念 LC（2009年評価、2010年公表。IUCNは更新が必要と注記）。CITES附属書IIに掲載されています。",
+     "reviewed": true
+    }
+   }
+  },
+  {
+   "visible": true,
+   "reviewed": true,
+   "publishAt": "",
+   "unpublishAt": "",
+   "createdAt": "2026-12-15T12:00:00.000Z",
+   "updatedAt": "2026-12-15T12:00:00.000Z",
+   "updatedBy": "seed",
+   "id": "corn-snake",
+   "slug": "corn-snake",
+   "name": "玉米蛇",
+   "scientificName": "Pantherophis guttatus",
+   "group": "爬蟲類",
+   "family": "黃頷蛇科　Colubridae",
+   "intro": "玉米蛇是美國東南部原生的蛇類，以捕食鼠類為主，會用身體纏繞來制伏獵物。牠們的適應力很強，從森林、田野到住家附近的穀倉都能看到蹤跡。",
+   "origin": "原生於美國東南部，大致從紐澤西州南部往南到佛羅里達州，往西到路易斯安那州一帶。",
+   "habitat": "以地面活動為主，出沒於落葉林、岩石地、田野與草地，也常出現在住家和穀倉附近；多半在低海拔地區。",
+   "diet": "主食是齧齒類等小型哺乳動物，也吃爬蟲類、兩生類與鳥蛋，會用身體纏繞的方式制伏獵物。",
+   "size": "全長約 48–120 公分。",
+   "behavior": "一般在白天活動，天氣炎熱時則多在清晨與黃昏出沒。雖然主要在地面生活，也會爬上樹木或灌叢覓食。",
+   "conservation": "IUCN 無危 LC（2015 年評估，2016 年公布）；未列入 CITES 附錄。",
+   "images": [],
+   "order": 40,
+   "sources": [
+    {
+     "title": "The Reptile Database – Pantherophis guttatus",
+     "url": "https://reptile-database.reptarium.cz/Pantherophis/guttatus",
+     "checkedAt": "2026-12-15"
+    },
+    {
+     "title": "IUCN Red List – Pantherophis guttatus, e.T63863A71740603",
+     "url": "https://www.iucnredlist.org/species/63863/71740603",
+     "checkedAt": "2026-12-15"
+    },
+    {
+     "title": "Animal Diversity Web – Pantherophis guttatus",
+     "url": "https://animaldiversity.org/accounts/Pantherophis_guttatus",
+     "checkedAt": "2026-12-15"
+    },
+    {
+     "title": "Wikipedia (English) – Corn snake (used only to locate the IUCN assessment URL)",
+     "url": "https://en.wikipedia.org/wiki/Corn_snake",
+     "checkedAt": "2026-12-15"
+    },
+    {
+     "title": "EUR-Lex – Commission Regulation (EU) 2023/966 (annex of CITES-listed species)",
+     "url": "https://eur-lex.europa.eu/eli/reg/2023/966/oj/eng",
+     "checkedAt": "2026-12-15"
+    },
+    {
+     "title": "Wikipedia (Japanese) – コーンスネーク",
+     "url": "https://ja.wikipedia.org/wiki/%E3%82%B3%E3%83%BC%E3%83%B3%E3%82%B9%E3%83%8D%E3%83%BC%E3%82%AF",
+     "checkedAt": "2026-12-15"
+    },
+    {
+     "title": "Wikipedia (Chinese) – 玉米蛇",
+     "url": "https://zh.wikipedia.org/wiki/%E7%8E%89%E7%B1%B3%E8%9B%87",
+     "checkedAt": "2026-12-15"
+    },
+    {
+     "title": "TaiEOL 臺灣生命大百科 – Xenochrophis (classification shows 黃頷蛇科 Colubridae)",
+     "url": "https://taieol.tw/pages/30570",
+     "checkedAt": "2026-12-15"
+    }
+   ],
+   "unverified": [],
+   "translations": {
+    "en": {
+     "name": "Corn snake",
+     "family": "Colubridae",
+     "intro": "The corn snake is native to the southeastern United States, where it hunts mainly rodents and subdues them by constriction. It is adaptable and turns up everywhere from woodland and fields to barns near people's homes.",
+     "origin": "Native to the southeastern United States, roughly from southern New Jersey south to Florida and west to Louisiana.",
+     "habitat": "Mostly ground-dwelling, in deciduous woodland, rocky areas, fields and grassy areas, and often near houses and barns; usually at low elevations.",
+     "diet": "Mainly rodents and other small mammals, plus reptiles, amphibians and birds' eggs; it kills prey by constriction.",
+     "size": "About 48–120 cm in total length.",
+     "behavior": "Generally active by day, shifting to dawn and dusk in hot weather. Although it lives mainly on the ground, it also climbs trees and shrubs to hunt.",
+     "conservation": "IUCN Least Concern (LC), assessed 2015 (published 2016); not listed in the CITES Appendices.",
+     "reviewed": true
+    },
+    "ja": {
+     "name": "コーンスネーク",
+     "family": "Colubridae",
+     "intro": "コーンスネーク（別名アカダイショウ）はアメリカ南東部原産のヘビで、主にネズミ類を捕らえ、体で締め付けて仕留めます。適応力が高く、森や畑から人家近くの納屋まで、さまざまな場所で姿が見られます。",
+     "origin": "アメリカ合衆国南東部の原産で、おおむねニュージャージー州南部から南はフロリダ州、西はルイジアナ州にかけて分布します。",
+     "habitat": "主に地上で暮らし、落葉樹林や岩場、畑、草地のほか、民家や納屋の周りでもよく見られます。多くは低地に生息しています。",
+     "diet": "ネズミなどの小型哺乳類を中心に、爬虫類や両生類、鳥の卵も食べ、獲物は体で巻きついて締め付けて仕留めます。",
+     "size": "全長約48〜120 cm。",
+     "behavior": "ふだんは昼に活動しますが、暑い時期には朝夕に動くようになります。主に地上で暮らす一方、獲物を求めて木や茂みに登ることもあります。",
+     "conservation": "IUCNレッドリスト：低懸念 LC（2015年評価、2016年公表）。CITES附属書には掲載されていません。",
+     "reviewed": true
+    }
+   }
+  },
+  {
+   "visible": true,
+   "reviewed": true,
+   "publishAt": "",
+   "unpublishAt": "",
+   "createdAt": "2026-12-15T12:00:00.000Z",
+   "updatedAt": "2026-12-15T12:00:00.000Z",
+   "updatedBy": "seed",
+   "id": "axolotl",
+   "slug": "axolotl",
+   "name": "墨西哥鈍口螈",
+   "scientificName": "Ambystoma mexicanum",
+   "group": "兩棲類",
+   "family": "鈍口螈科　Ambystomatidae",
+   "intro": "墨西哥鈍口螈在臺灣常被暱稱為「六角恐龍」，頭部兩側的外鰓是牠最醒目的特徵。牠們以強大的再生能力聞名，但野生族群只剩墨西哥城霍奇米爾科一帶的水道，已被列為極危物種。",
+   "origin": "墨西哥特有種，原本分布在墨西哥城附近的霍奇米爾科湖（Xochimilco）與查爾科湖（Chalco），如今野外只剩霍奇米爾科湖殘存的水道。",
+   "habitat": "生活在海拔約 2,200 多公尺的高原湖泊淡水環境；查爾科湖已完全消失，霍奇米爾科湖也只剩零散的運河與沼澤。",
+   "diet": "肉食性，抓得到的小動物幾乎都吃，包括軟體動物、魚類、節肢動物，甚至同類。",
+   "size": "全長平均約 23 公分，最大約 30 公分；體重約 60–110 公克。",
+   "behavior": "具有「幼態延續」的特性，性成熟後仍保留外鰓等幼體特徵，在野外很少發生變態。牠們以驚人的再生能力聞名，平時獨居，白天晚上都可能活動。",
+   "conservation": "IUCN 極危 CR（2019 年評估，2020 年公布，族群持續下降）；列入 CITES 附錄 II。",
+   "images": [],
+   "order": 50,
+   "sources": [
+    {
+     "title": "IUCN Red List – Ambystoma mexicanum (Axolotl), e.T1095A53947343",
+     "url": "https://www.iucnredlist.org/species/1095/53947343",
+     "checkedAt": "2026-12-15"
+    },
+    {
+     "title": "Animal Diversity Web – Ambystoma mexicanum",
+     "url": "https://animaldiversity.org/accounts/Ambystoma_mexicanum",
+     "checkedAt": "2026-12-15"
+    },
+    {
+     "title": "Amphibian Species of the World (AMNH) – Ambystoma mexicanum",
+     "url": "https://amphibiansoftheworld.amnh.org/Amphibia/Caudata/Ambystomatidae/Ambystoma/Ambystoma-mexicanum",
+     "checkedAt": "2026-12-15"
+    },
+    {
+     "title": "Australian Government – List of CITES Species (2001), legislation.gov.au F2006B11595",
+     "url": "https://www.legislation.gov.au/F2006B11595/asmade/2001-11-29/text/original/epub/OEBPS/document_1/document_1.html",
+     "checkedAt": "2026-12-15"
+    },
+    {
+     "title": "EUR-Lex – Commission Regulation (EU) 2023/966 (annex of CITES-listed species)",
+     "url": "https://eur-lex.europa.eu/eli/reg/2023/966/oj/eng",
+     "checkedAt": "2026-12-15"
+    },
+    {
+     "title": "Wikipedia (Japanese) – メキシコサンショウウオ",
+     "url": "https://ja.wikipedia.org/wiki/%E3%83%A1%E3%82%AD%E3%82%B7%E3%82%B3%E3%82%B5%E3%83%B3%E3%82%B7%E3%83%A7%E3%82%A6%E3%82%A6%E3%82%AA",
+     "checkedAt": "2026-12-15"
+    },
+    {
+     "title": "Wikipedia (Chinese) – 墨西哥鈍口螈",
+     "url": "https://zh.wikipedia.org/wiki/%E5%A2%A8%E8%A5%BF%E5%93%A5%E9%92%9D%E5%8F%A3%E8%9E%88",
+     "checkedAt": "2026-12-15"
+    },
+    {
+     "title": "演化之聲 – 墨西哥鈍口螈（六角恐龍）",
+     "url": "https://www.thesoundofevolution.com/post/墨西哥鈍口螈（六角恐龍）",
+     "checkedAt": "2026-12-15"
+    }
+   ],
+   "unverified": [],
+   "translations": {
+    "en": {
+     "name": "Axolotl",
+     "family": "Ambystomatidae",
+     "intro": "The axolotl is a salamander that keeps its external gills into adulthood and rarely metamorphoses in the wild. It is renowned for its ability to regenerate lost body parts, yet wild axolotls survive only in the canals of Xochimilco in Mexico City, and the species is critically endangered.",
+     "origin": "Endemic to Mexico. It once lived in Lakes Xochimilco and Chalco near Mexico City; today wild animals survive only in the remnant canals of Lake Xochimilco.",
+     "habitat": "Freshwater highland lakes at roughly 2,200–2,300 m; Lake Chalco is gone entirely and Lake Xochimilco is reduced to scattered canals and swamps.",
+     "diet": "Carnivorous, eating almost anything it can catch, including molluscs, fish, arthropods and even other axolotls.",
+     "size": "Averages about 23 cm in total length, up to about 30 cm; weighs about 60–110 g.",
+     "behavior": "Neotenic: it reaches adulthood while keeping larval features such as external gills, and rarely metamorphoses in the wild. It is famous for its powers of regeneration, lives alone and may be active at any time of day.",
+     "conservation": "IUCN Critically Endangered (CR), assessed 2019 (published 2020), population decreasing; listed in CITES Appendix II.",
+     "reviewed": true
+    },
+    "ja": {
+     "name": "メキシコサンショウウオ",
+     "family": "Ambystomatidae",
+     "intro": "メキシコサンショウウオ（ウーパールーパー）は、外鰓を持った幼生の姿のまま大人になるサンショウウオです。体の一部を失っても再生できることで有名ですが、野生ではメキシコシティのソチミルコの水路にしか残っておらず、絶滅が強く心配されています。",
+     "origin": "メキシコの固有種です。かつてはメキシコシティ近郊のソチミルコ湖とチャルコ湖に生息していましたが、現在野生で残っているのはソチミルコ湖の名残の水路だけです。",
+     "habitat": "標高約2,200〜2,300 mの高原の淡水湖に暮らします。チャルコ湖はすでに消え、ソチミルコ湖も水路や湿地が点在するだけになっています。",
+     "diet": "肉食性で、貝類や魚、節足動物、さらには同じ種の仲間まで、捕まえられるものは何でも食べます。",
+     "size": "全長は平均約23 cm、最大で約30 cm。体重は約60〜110 g。",
+     "behavior": "幼形成熟（ネオテニー）で、外鰓などの幼生の特徴を残したまま大人になり、野生で変態することはまれです。再生能力の高さで知られ、単独で暮らし、昼夜を問わず活動します。",
+     "conservation": "IUCNレッドリスト：深刻な危機 CR（2019年評価、2020年公表、個体数は減少中）。CITES附属書IIに掲載されています。",
+     "reviewed": true
+    }
+   }
+  },
+  {
+   "visible": true,
+   "reviewed": true,
+   "publishAt": "",
+   "unpublishAt": "",
+   "createdAt": "2026-12-15T12:00:00.000Z",
+   "updatedAt": "2026-12-15T12:00:00.000Z",
+   "updatedBy": "seed",
+   "id": "chilean-rose-tarantula",
+   "slug": "chilean-rose-tarantula",
+   "name": "智利紅玫瑰蜘蛛",
+   "scientificName": "Grammostola rosea",
+   "group": "節肢動物",
+   "family": "捕鳥蛛科　Theraphosidae",
+   "intro": "智利紅玫瑰蜘蛛是南美洲乾燥地區的一種捕鳥蛛，身上的毛帶有粉紅色光澤，因此得名。過去被稱為 Grammostola porteri 的蜘蛛，2022 年起已被世界蜘蛛名錄併入本種。",
+   "origin": "分布於南美洲的智利、玻利維亞與阿根廷。",
+   "habitat": "生活在乾燥的荒漠與灌叢地帶，平時大多待在地洞裡。",
+   "diet": "主要捕食蚱蜢、蟋蟀、蟑螂、甲蟲與蛾等昆蟲，偶爾也會吃小型蛙類或蜥蜴。",
+   "size": "成熟個體腳展約 12.5–15 公分。",
+   "behavior": "夜間出來捕獵，靠觸覺偵測獵物；受到驚擾時通常會逃開，或把腹部的刺激性螫毛踢向對方。雌蛛可活 15–20 年，雄蛛則常在 2–3 歲交配後死亡。",
+   "conservation": "IUCN 紅皮書目前查無此種的評估；2025 年 CITES 第 20 屆締約方大會（CoP20）通過將本種列入附錄 II。",
+   "images": [],
+   "order": 60,
+   "sources": [
+    {
+     "title": "World Spider Catalog – Grammostola rosea (Walckenaer, 1837)",
+     "url": "https://wsc.nmbe.ch/species/37440",
+     "checkedAt": "2026-12-15"
+    },
+    {
+     "title": "World Spider Catalog – Grammostola porteri (Mello-Leitão, 1936)",
+     "url": "https://wsc.nmbe.ch/species/37437",
+     "checkedAt": "2026-12-15"
+    },
+    {
+     "title": "Zoo New England – Chilean rosy-haired tarantula",
+     "url": "https://www.zoonewengland.org/franklin-park-zoo/our-animals/insects-spiders/chilean-rosy-haired-tarantula",
+     "checkedAt": "2026-12-15"
+    },
+    {
+     "title": "Cleveland Metroparks Zoo – Rose Haired Tarantula",
+     "url": "https://resourcelibrary.clevelandmetroparks.com/animals/232",
+     "checkedAt": "2026-12-15"
+    },
+    {
+     "title": "Edinburgh Zoo – Chilean rose tarantula",
+     "url": "https://edinburghzoo.org.uk/animals-and-experiences/animals/chilean-rose-tarantula",
+     "checkedAt": "2026-12-15"
+    },
+    {
+     "title": "Earth Negotiations Bulletin – CITES CoP20 summary report (23 Nov – 5 Dec 2025)",
+     "url": "https://enb.iisd.org/convention-international-trade-endangered-species-wild-fauna-flora-cites-cop20-summary",
+     "checkedAt": "2026-12-15"
+    },
+    {
+     "title": "Wikipedia (Japanese) – オオツチグモ科",
+     "url": "https://ja.wikipedia.org/wiki/%E3%82%AA%E3%82%AA%E3%83%84%E3%83%81%E3%82%B0%E3%83%A2%E7%A7%91",
+     "checkedAt": "2026-12-15"
+    },
+    {
+     "title": "演化之聲 – 智利紅玫瑰蜘蛛",
+     "url": "https://www.thesoundofevolution.com/post/智利紅玫瑰蜘蛛",
+     "checkedAt": "2026-12-15"
+    },
+    {
+     "title": "Taiwan Biodiversity Network – 捕鳥蛛科 Theraphosidae",
+     "url": "https://www.tbn.org.tw/taxa/570a66d3-894a-40cd-aaec-52d406041aff",
+     "checkedAt": "2026-12-15"
+    }
+   ],
+   "unverified": [
+    "conservation_zh (IUCN part)",
+    "conservation_en (IUCN part)",
+    "conservation_ja (IUCN part)"
+   ],
+   "translations": {
+    "en": {
+     "name": "Chilean rose tarantula",
+     "family": "Theraphosidae",
+     "intro": "The Chilean rose tarantula is a burrowing spider from the dry scrublands of southern South America, named for the pinkish sheen of its hairs. Spiders once known as Grammostola porteri have been treated as this species by the World Spider Catalog since 2022.",
+     "origin": "South America: Chile, Bolivia and Argentina.",
+     "habitat": "Dry desert and scrubland, where it spends most of its time in a burrow.",
+     "diet": "Mainly insects such as grasshoppers, crickets, cockroaches, beetles and moths, and occasionally small frogs or lizards.",
+     "size": "Leg span about 12.5–15 cm when fully grown.",
+     "behavior": "Hunts at night, finding prey by touch; when disturbed it usually runs away or kicks irritating (urticating) hairs off its abdomen. Females can live 15–20 years, while males often die at 2–3 years old after mating.",
+     "conservation": "No IUCN Red List assessment found; listed in CITES Appendix II by decision of the 20th Conference of the Parties (CoP20, 2025).",
+     "reviewed": true
+    },
+    "ja": {
+     "name": "チリアンコモンタランチュラ",
+     "family": "Theraphosidae",
+     "intro": "チリアンコモンタランチュラ（チリアンコモン）は南米の乾燥地に暮らす地中性のタランチュラで、ピンクがかった体毛のつやが英名の由来です。以前 Grammostola porteri と呼ばれていたクモは、2022年から世界クモ目録で本種と同じ種として扱われています。",
+     "origin": "南アメリカのチリ、ボリビア、アルゼンチンに分布します。",
+     "habitat": "乾燥した砂漠や低木地帯に暮らし、ふだんはほとんど巣穴の中で過ごします。",
+     "diet": "バッタやコオロギ、ゴキブリ、甲虫、ガなどの昆虫を主に食べ、ときには小型のカエルやトカゲも捕らえます。",
+     "size": "成体の脚を広げた大きさは約12.5〜15 cm。",
+     "behavior": "夜に狩りをし、触覚で獲物を探します。驚くとたいてい逃げるか、腹部の刺激毛を後脚で蹴り飛ばして身を守ります。メスは15〜20年生きる一方、オスは交配を終えた2〜3歳ごろに死ぬことが多いです。",
+     "conservation": "IUCNレッドリストでの評価は見つかっていません。2025年のCITES第20回締約国会議（CoP20）で附属書IIへの掲載が決まりました。",
+     "reviewed": true
+    }
+   }
+  },
+  {
+   "visible": true,
+   "reviewed": true,
+   "publishAt": "",
+   "unpublishAt": "",
+   "createdAt": "2026-12-15T12:00:00.000Z",
+   "updatedAt": "2026-12-15T12:00:00.000Z",
+   "updatedBy": "seed",
+   "id": "ocellaris-clownfish",
+   "slug": "ocellaris-clownfish",
+   "name": "公子小丑",
+   "scientificName": "Amphiprion ocellaris",
+   "group": "魚類",
+   "family": "雀鯛科　Pomacentridae",
+   "intro": "公子小丑（台灣魚類資料庫中文名為眼斑海葵魚）是一種與大型海葵共生的小型珊瑚礁魚類，臺灣海域也有分布。牠們在海葵觸手間棲身，雄魚會在海葵旁的岩石上築巢、守護魚卵。",
+   "origin": "分布於印度—西太平洋，從東印度洋的安達曼群島、泰國、馬來西亞與澳洲西北部，到新加坡、印尼與菲律賓，北達臺灣與琉球群島。",
+   "habitat": "生活在水深約 1–15 公尺的珊瑚礁或岩礁，與 Heteractis magnifica、Stichodactyla gigantea 等大型海葵共生。",
+   "diet": "吃藻類、橈足類、等足類與浮游動物，也會吃宿主海葵沒吃完的獵物和死掉的觸手。",
+   "size": "最大全長約 11 公分。",
+   "behavior": "體表的黏液能保護牠不被海葵觸手螫傷。牠們是先雄後雌的雌雄同體，群體中最大的是雌魚，雌魚死亡後由最大的雄魚轉變為雌魚。",
+   "conservation": "IUCN 無危 LC（2021 年評估，2022 年公布）；未列入 CITES 附錄。",
+   "images": [],
+   "order": 70,
+   "sources": [
+    {
+     "title": "FishBase – Amphiprion ocellaris, Clown anemonefish",
+     "url": "https://fishbase.se/summary/6509",
+     "checkedAt": "2026-12-15"
+    },
+    {
+     "title": "Florida Museum of Natural History – Clown anemonefish species profile",
+     "url": "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/amphiprion-ocellaris",
+     "checkedAt": "2026-12-15"
+    },
+    {
+     "title": "IUCN Red List – Amphiprion ocellaris (Clown Anemonefish), e.T188321A1857718",
+     "url": "https://www.iucnredlist.org/species/188321/1857718",
+     "checkedAt": "2026-12-15"
+    },
+    {
+     "title": "EUR-Lex – Commission Regulation (EU) 2023/966 (annex of CITES-listed species)",
+     "url": "https://eur-lex.europa.eu/eli/reg/2023/966/oj/eng",
+     "checkedAt": "2026-12-15"
+    },
+    {
+     "title": "國家文化記憶庫 / 台灣魚類資料庫 – 眼斑海葵魚 Amphiprion ocellaris",
+     "url": "https://ascdc.digitalarchives.tw/collection_15621.html",
+     "checkedAt": "2026-12-15"
+    },
+    {
+     "title": "Wikipedia (Japanese) – カクレクマノミ",
+     "url": "https://ja.wikipedia.org/wiki/%E3%82%AB%E3%82%AF%E3%83%AC%E3%82%AF%E3%83%9E%E3%83%8E%E3%83%9F",
+     "checkedAt": "2026-12-15"
+    }
+   ],
+   "unverified": [],
+   "translations": {
+    "en": {
+     "name": "Ocellaris clownfish",
+     "family": "Pomacentridae",
+     "intro": "The ocellaris clownfish, also called the clown anemonefish, is a small reef fish that shelters among the tentacles of large sea anemones, and it also occurs in Taiwan's waters. The male builds a nest on bare rock beside the anemone and guards the eggs.",
+     "origin": "Indo-West Pacific: from the Andaman and Nicobar Islands, Thailand, Malaysia and northwestern Australia to Singapore, Indonesia and the Philippines, north to Taiwan and the Ryukyu Islands.",
+     "habitat": "Coral and rocky reefs at about 1–15 m depth, living in partnership with large sea anemones such as Heteractis magnifica and Stichodactyla gigantea.",
+     "diet": "Algae, copepods, isopods and zooplankton, plus leftover prey and dead tentacles from its host anemone.",
+     "size": "Up to about 11 cm in total length.",
+     "behavior": "A coat of mucus protects it from the anemone's stinging tentacles. It is a protandrous hermaphrodite: the largest fish in a group is the female, and if she dies the largest male changes sex to replace her.",
+     "conservation": "IUCN Least Concern (LC), assessed 2021 (published 2022); not listed in the CITES Appendices.",
+     "reviewed": true
+    },
+    "ja": {
+     "name": "カクレクマノミ",
+     "family": "Pomacentridae",
+     "intro": "カクレクマノミは大型のイソギンチャクと共生する小さなサンゴ礁の魚で、台湾周辺の海にも分布しています。イソギンチャクの触手の間を住みかにし、オスはそばの岩に産みつけられた卵を守ります。",
+     "origin": "インド・西太平洋に分布し、東インド洋のアンダマン・ニコバル諸島やタイ、マレーシア、オーストラリア北西部から、シンガポール、インドネシア、フィリピンを経て、北は台湾や琉球列島まで見られます。",
+     "habitat": "水深約1〜15 mのサンゴ礁や岩礁に暮らし、Heteractis magnifica や Stichodactyla gigantea などの大型イソギンチャクと共生します。",
+     "diet": "藻類やカイアシ類、等脚類、動物プランクトンを食べ、宿主のイソギンチャクの食べ残しや枯れた触手も口にします。",
+     "size": "最大全長約11 cm。",
+     "behavior": "体を覆う粘液のおかげで、イソギンチャクの触手に刺されません。雄性先熟の雌雄同体で、群れで一番大きい個体がメスになり、メスがいなくなると最も大きなオスがメスに性転換します。",
+     "conservation": "IUCNレッドリスト：低懸念 LC（2021年評価、2022年公表）。CITES附属書には掲載されていません。",
+     "reviewed": true
+    }
+   }
+  },
+  {
+   "visible": true,
+   "reviewed": true,
+   "publishAt": "",
+   "unpublishAt": "",
+   "createdAt": "2026-12-15T12:00:00.000Z",
+   "updatedAt": "2026-12-15T12:00:00.000Z",
+   "updatedBy": "seed",
+   "id": "hammer-coral",
+   "slug": "hammer-coral",
+   "name": "錨形紋葉珊瑚",
+   "scientificName": "Fimbriaphyllia ancora",
+   "group": "刺胞動物",
+   "family": "真葉珊瑚科　Euphylliidae",
+   "intro": "錨形紋葉珊瑚的觸手末端呈 T 字形或錨形，看起來像一支支小榔頭，英文因此稱為 hammer coral 或 anchor coral。牠過去被歸在 Euphyllia 屬，2017 年的分子親緣研究後改列 Fimbriaphyllia 屬。",
+   "origin": "廣泛分布於熱帶印度—西太平洋，從馬爾地夫到索羅門群島，包括臺灣、日本、菲律賓與印尼等地。",
+   "habitat": "生長在珊瑚礁的礁坡、岩礁與較隱蔽的礁區，IUCN 記錄的水深約 6–50 公尺。",
+   "diet": "主要靠共生於組織內、能行光合作用的蟲黃藻提供養分，也能用觸手從水中捕捉食物。",
+   "size": "群體直徑通常不超過 1 公尺，偶爾可擴展到數公尺。",
+   "behavior": "觸手末端呈 T 字形或錨形，另有帶刺細胞的「清掃觸手」，用來和周圍珊瑚競爭空間。海水升溫 1–2°C 時，可能排出體內的蟲黃藻而白化。",
+   "conservation": "IUCN 無危 LC（2023 年評估，2024 年公布，族群趨勢下降）；所有石珊瑚皆列入 CITES 附錄 II。",
+   "images": [],
+   "order": 80,
+   "sources": [
+    {
+     "title": "IUCN Red List – Fimbriaphyllia ancora, e.T133173A165754593",
+     "url": "https://www.iucnredlist.org/species/133173/165754593",
+     "checkedAt": "2026-12-15"
+    },
+    {
+     "title": "SeaLifeBase – Fimbriaphyllia ancora, Anchor coral",
+     "url": "https://sealifebase.ca/summary/SpeciesSummary.php?id=46644",
+     "checkedAt": "2026-12-15"
+    },
+    {
+     "title": "GBIF – Fimbriaphyllia ancora (Veron & Pichon, 1980)",
+     "url": "https://gbif.org/fr/species/7014536",
+     "checkedAt": "2026-12-15"
+    },
+    {
+     "title": "Luzon et al. 2017, PeerJ 5:e4074 – Resurrecting a subgenus to genus: molecular phylogeny of Euphyllia and Fimbriaphyllia",
+     "url": "https://peerj.com/articles/4074",
+     "checkedAt": "2026-12-15"
+    },
+    {
+     "title": "Western Australian Museum – Anchor Coral; Hammer Coral",
+     "url": "https://museum.wa.gov.au/online-collections/node/75178",
+     "checkedAt": "2026-12-15"
+    },
+    {
+     "title": "Wikipedia (English) – Fimbriaphyllia ancora",
+     "url": "https://en.wikipedia.org/wiki/Fimbriaphyllia_ancora",
+     "checkedAt": "2026-12-15"
+    },
+    {
+     "title": "NOAA National Ocean Service – What are corals?",
+     "url": "https://oceanservice.noaa.gov/facts/coral.html",
+     "checkedAt": "2026-12-15"
+    },
+    {
+     "title": "Smithsonian Ocean – Corals and coral reefs",
+     "url": "https://ocean.si.edu/node/109751",
+     "checkedAt": "2026-12-15"
+    },
+    {
+     "title": "TFH Magazine – Euphyllia ancora",
+     "url": "https://www.tfhmagazine.com/articles/saltwater/euphyllia-ancora",
+     "checkedAt": "2026-12-15"
+    },
+    {
+     "title": "New Zealand Department of Conservation – CITES corals",
+     "url": "https://www.doc.govt.nz:443/globalassets/documents/about-doc/role/international/cites-corals.pdf",
+     "checkedAt": "2026-12-15"
+    },
+    {
+     "title": "EUR-Lex – Commission Regulation (EU) 2023/966 (annex of CITES-listed species)",
+     "url": "https://eur-lex.europa.eu/eli/reg/2023/966/oj/eng",
+     "checkedAt": "2026-12-15"
+    },
+    {
+     "title": "Australian Government – List of CITES Species (2001), legislation.gov.au F2006B11595",
+     "url": "https://www.legislation.gov.au/F2006B11595/asmade/2001-11-29/text/original/epub/OEBPS/document_1/document_1.html",
+     "checkedAt": "2026-12-15"
+    },
+    {
+     "title": "TaiEOL 臺灣生命大百科 – Fimbriaphyllia ancora 錨形紋葉珊瑚",
+     "url": "https://taieol.tw/pages/110329",
+     "checkedAt": "2026-12-15"
+    },
+    {
+     "title": "東京大学大気海洋研究所 – 研究トピックス 2024-07-24 (ナガレハナサンゴ Fimbriaphyllia ancora)",
+     "url": "https://www.aori.u-tokyo.ac.jp/research/topics/2024/files/20240724_topics.pdf",
+     "checkedAt": "2026-12-15"
+    },
+    {
+     "title": "Wikipedia (Japanese) – イシサンゴ目",
+     "url": "https://ja.wikipedia.org/wiki/%E3%82%A4%E3%82%B7%E3%82%B5%E3%83%B3%E3%82%B4%E7%9B%AE",
+     "checkedAt": "2026-12-15"
+    }
+   ],
+   "unverified": [],
+   "translations": {
+    "en": {
+     "name": "Hammer coral (anchor coral)",
+     "family": "Euphylliidae",
+     "intro": "The hammer coral is a stony coral whose tentacles end in T- or anchor-shaped tips, like tiny hammers. It was long placed in the genus Euphyllia, but a 2017 molecular study moved it to the genus Fimbriaphyllia.",
+     "origin": "Widespread in the tropical Indo-West Pacific, from the Maldives to the Solomon Islands, including Taiwan, Japan, the Philippines and Indonesia.",
+     "habitat": "Reef slopes, rocky outcrops and sheltered reef areas; IUCN records it at about 6–50 m depth.",
+     "diet": "Gets much of its food from photosynthetic zooxanthellae living in its tissues, and also captures food from the water with its tentacles.",
+     "size": "Colonies are usually less than 1 m across but can occasionally spread over several metres.",
+     "behavior": "Its tentacles end in T- or anchor-shaped tips, and it also has sweeper tentacles armed with stinging cells to compete with neighbouring corals for space. A rise of 1–2 °C in water temperature can make it expel its zooxanthellae and bleach.",
+     "conservation": "IUCN Least Concern (LC), assessed 2023 (published 2024), population decreasing; all stony corals are listed in CITES Appendix II.",
+     "reviewed": true
+    },
+    "ja": {
+     "name": "ナガレハナサンゴ",
+     "family": "Euphylliidae",
+     "intro": "ナガレハナサンゴは、触手の先がT字形や錨形になった石サンゴで、小さなハンマーのような姿から英語でハンマーコーラルと呼ばれます。長くEuphyllia属に分類されていましたが、2017年の分子系統研究によってFimbriaphyllia属に移されました。",
+     "origin": "熱帯のインド・西太平洋に広く分布し、モルディブからソロモン諸島まで、台湾や日本、フィリピン、インドネシアなどで見られます。",
+     "habitat": "サンゴ礁の斜面や岩礁、波の穏やかな礁域に生息し、IUCNの記録では水深約6〜50 mです。",
+     "diet": "組織内にすむ褐虫藻の光合成から多くの栄養を得るほか、触手で水中の餌も捕らえます。",
+     "size": "群体の大きさはふつう直径1 m以下ですが、まれに数メートルに広がることもあります。",
+     "behavior": "触手の先はT字形や錨（いかり）形をしており、刺胞を備えた「スイーパー触手」で周りのサンゴと場所を争います。水温が1〜2 ℃上がると、褐虫藻を放出して白化することがあります。",
+     "conservation": "IUCNレッドリスト：低懸念 LC（2023年評価、2024年公表、個体数は減少傾向）。石サンゴ類はすべてCITES附属書IIに掲載されています。",
+     "reviewed": true
+    }
+   }
+  }
+ ],
+ "news": [
+  {
+   "visible": true,
+   "reviewed": true,
+   "publishAt": "",
+   "unpublishAt": "",
+   "createdAt": "2026-12-15T12:00:00.000Z",
+   "updatedAt": "2026-12-15T12:00:00.000Z",
+   "updatedBy": "seed",
+   "id": "demo-news-1",
+   "title": "【開發測試資料】網站改版預覽",
+   "date": "2026-12-15",
+   "body": "這是改版預覽用的測試消息，不是正式公告。正式上線前會刪除。",
+   "images": [],
+   "link": "",
+   "pinned": false,
+   "translations": {
+    "en": {
+     "title": "[Test data] Website redesign preview",
+     "body": "This is a test entry for the redesign preview, not a real announcement.",
+     "reviewed": true
+    },
+    "ja": {
+     "title": "【テストデータ】サイトリニューアルのプレビュー",
+     "body": "リニューアル確認用のテスト記事です。正式なお知らせではありません。",
+     "reviewed": true
+    }
+   }
+  }
+ ],
+ "admins": [
+  {
+   "id": "demo-admin",
+   "role": "owner",
+   "email": "demo@jijia.test"
+  }
+ ]
+}

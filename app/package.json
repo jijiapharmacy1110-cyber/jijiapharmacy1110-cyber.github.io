@@ -1,0 +1,22 @@
+{
+  "name": "jijia-pharmacy-web",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node tools/make-seed.mjs && node tools/build.mjs",
+    "build:demo": "node tools/build.mjs --demo",
+    "dev": "wrangler pages dev --port 8788",
+    "test": "node --test test/api.test.mjs"
+  },
+  "devDependencies": {
+    "@fontsource-variable/source-sans-3": "^5.3.2",
+    "@fontsource/libre-baskerville": "^5.3.1",
+    "axe-core": "^4.10.2",
+    "lighthouse": "^12.2.1",
+    "sharp": "^0.33.5",
+    "wrangler": "^3.100.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
