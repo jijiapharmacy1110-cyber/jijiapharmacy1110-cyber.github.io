@@ -1020,6 +1020,37 @@ function connect(kv,auth,isLive,seed,fetcher=(...args)=>fetch(...args)){
   async del(c,id){writable();check(c,id);if(!remote(c,id))return local.del(c,id);await rest('/'+c+'/'+id,'DELETE')}
  }
 }
+// Coalesce bursts within a Worker. Reconcile with the shared counter on the next hit.
+const adminWindows=new Map();
+function productionRate(kv){
+ const regular=mod_router.kvRate(kv);
+ return {async hit(key,limit,win){
+   if(!key.startsWith('adm:'))return regular.hit(key,limit,win);
+   const now=Date.now(),bucket=Math.floor(now/(win*1000)),k='rl:'+key+':'+bucket;
+   let s=adminWindows.get(k);
+   if(!s){
+     if(adminWindows.size>=2048)adminWindows.delete(adminWindows.keys().next().value);
+     s={ready:false,sent:0,pending:0,next:0,busy:false};adminWindows.set(k,s);
+   }
+   if(!s.ready){s.sent=Math.max(s.sent,Number(await kv.get(k)||0));s.ready=true}
+   if(s.sent+s.pending>=limit)return false;
+   s.pending++;
+   if(s.busy||now<s.next)return true;
+   s.busy=true;
+   try{
+     if(s.next)s.sent=Math.max(s.sent,Number(await kv.get(k)||0));
+     const n=s.pending;
+     if(s.sent>=limit)return false;
+     try{
+       await kv.put(k,String(Math.min(limit,s.sent+n)),{expirationTtl:win*2});
+       s.sent+=n;s.pending-=n;
+     }catch(e){
+       if(!/429|too many requests/i.test(String(e)))throw e;
+     }
+     return s.sent+s.pending<=limit;
+   }finally{s.next=Date.now()+1200;s.busy=false}
+ }};
+}
 const fallbackRate=mod_router.memoryRate();
 export default {async fetch(request,env,ctx){
  const u=new URL(request.url), p=u.pathname;
@@ -1031,6 +1062,6 @@ export default {async fetch(request,env,ctx){
  const kv=live?env.JIJIA_PROD:null;
  if(live&&!kv)return new Response('Missing production data binding',{status:503});
  const store=connect(kv,auth,live,SEED);
- const app=mod_router.createApp({store,verifyIdToken:t=>mod_auth.verifyFirebaseIdToken(t,project),previewSecret:live?env.JIJIA_PREVIEW_SECRET:'',rate:kv?mod_router.kvRate(kv):fallbackRate});
+ const app=mod_router.createApp({store,verifyIdToken:t=>mod_auth.verifyFirebaseIdToken(t,project),previewSecret:live?env.JIJIA_PREVIEW_SECRET:'',rate:kv?productionRate(kv):fallbackRate});
  return mod_server.withEdgeCache({request,env,waitUntil:v=>ctx.waitUntil(v)},()=>app(request))
 }};
