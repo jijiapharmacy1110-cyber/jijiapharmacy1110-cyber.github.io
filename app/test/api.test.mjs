@@ -48,7 +48,7 @@ test('公開 API 不輸出未審核物種、不輸出後台欄位', async () => 
   const { call } = setup();
   const r = await (await call('/api/public/bootstrap?lang=en')).json();
   assert.equal(r.species.length, 0, '物種預設未審核，不公開');
-  assert.equal(r.members.length, 3);
+  assert.equal(r.members.length, 4);
   assert.equal(r.members[0].name, 'Jiduo');
   const p = (await (await call('/api/public/products')).json()).items[0];
   for (const k of ['visible', 'reviewed', 'updatedBy', 'published', 'translations', 'createdAt']) assert.ok(!(k in p), k);
@@ -176,10 +176,10 @@ test('Firebase ID Token 驗簽（自建金鑰模擬 Google）', async () => {
 test('匯出與還原（試跑不寫入）', async () => {
   const { adm, store } = setup();
   const backup = await (await adm('/api/admin/export')).json();
-  assert.equal(backup.data.members.length, 3);
+  assert.equal(backup.data.members.length, 4);
   await store.del('members', 'lulu');
   const dry = await (await adm('/api/admin/import', { method: 'POST', body: JSON.stringify({ data: backup, dryRun: true }) })).json();
-  assert.equal(dry.summary.members, 3);
+  assert.equal(dry.summary.members, 4);
   assert.equal(await store.get('members', 'lulu'), null);
   await adm('/api/admin/import', { method: 'POST', body: JSON.stringify({ data: backup }) });
   assert.equal((await store.get('members', 'lulu')).photos.length, 4);

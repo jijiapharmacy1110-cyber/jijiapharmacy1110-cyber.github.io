@@ -74,7 +74,7 @@ function initChrome() {
   // 進場淡入
   if ('IntersectionObserver' in window && !reduce.matches) {
     const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
-    $$('.section .section-head, .section .two-col, .plates, .members').forEach((el) => { if (el.getBoundingClientRect().top > innerHeight) { el.classList.add('reveal'); io.observe(el); } });
+    $$('.section .section-head, .section .two-col, .plates').forEach((el) => { if (el.getBoundingClientRect().top > innerHeight) { el.classList.add('reveal'); io.observe(el); } });
   }
 }
 function bar(text, cls) { const b = document.createElement('div'); b.className = cls; b.setAttribute('role', 'status'); b.textContent = text; document.body.prepend(b); }
@@ -168,71 +168,51 @@ const SVC_NAMES = {
 };
 
 /* ---------- 成員：每位成員一組獨立輪播 ---------- */
-const ARROW = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${d === 'l' ? 'M15 5l-7 7 7 7' : 'M9 5l7 7-7 7'}"/></svg>`;
 function renderMembers(list) {
   $$('[data-members]').forEach((host) => {
     if (!list?.length) return;
     const full = host.dataset.members === 'full';
     // 後台資料和建置時的靜態內容相同時不重畫，避免多一次排版與重新載入圖片
-    const sigs = list.map((m) => [m.slug, m.name, m.role, m.intro, ...(m.photos || []).slice(0, full ? 20 : 3).map((p) => p.id || p.src)].join('|'));
+    const sigs = list.map((m) => [m.slug, m.name, m.role, m.intro, ...(m.photos || []).slice(0, 20).map((p) => p.id || p.src)].join('|'));
     const cur = $$('.member', host).map((a) => a.dataset.sig);
     if (!list.some((m) => m.fallback) && sigs.length === cur.length && sigs.every((x, i) => x === cur[i])) return;
     host.innerHTML = list.map((m) => {
-      const photos = (m.photos || []).slice(0, full ? 20 : 3);
+      const photos = (m.photos || []).slice(0, 20);
       const label = (UI.photosOf || '{name}').replace('{name}', m.name);
       const img = (p) => {
         if (p.id) return `<img src="${esc(media(p.id))}" alt="${esc(p.alt)}" width="${p.w || 800}" height="${p.h || 1000}" loading="lazy" decoding="async">`;
-        const base = '/' + p.src.replace(/^\//, '').replace(/\.jpg$/, '');
-        return `<img src="${esc(base)}-800.webp" srcset="${esc(base)}-480.webp 480w, ${esc(base)}-800.webp 800w, ${esc(base)}-1200.webp 1200w" sizes="(max-width: 960px) 92vw, 30vw" alt="${esc(p.alt)}" width="${p.w}" height="${p.h}" loading="lazy" decoding="async">`;
+        return `<img src="/${esc(p.src.replace(/^\//,''))}" alt="${esc(p.alt)}" width="${p.w}" height="${p.h}" loading="lazy" decoding="async">`;
       };
-      return `<article class="member" id="${esc(m.slug)}"><div class="carousel" data-carousel data-autoplay="${full && m.autoplay ? 'true' : 'false'}" role="region" aria-roledescription="carousel" aria-label="${esc(label)}">
-<div class="carousel-track" tabindex="0">${photos.map((p, i) => `<figure class="carousel-slide" role="group" aria-roledescription="slide" aria-label="${i + 1} / ${photos.length}">${img(p)}</figure>`).join('')}</div></div>
+      return `<article class="member" id="${esc(m.slug)}"><div class="carousel" data-carousel data-autoplay="${m.autoplay ? 'true' : 'false'}" role="region" aria-roledescription="carousel" aria-label="${esc(label)}">
+<div class="carousel-track">${photos.map((p, i) => `<figure class="carousel-slide" aria-hidden="${i !== 0}" role="group" aria-roledescription="slide" aria-label="${i + 1} / ${photos.length}">${img(p)}</figure>`).join('')}</div></div>
 ${m.fallback ? `<span class="fallback-note" lang="${LANG === 'zh' ? 'zh-Hant' : LANG}">${esc(UI.fallback)}</span>` : ''}<${full ? 'h2' : 'h3'}>${esc(m.name)} <small>${esc(m.role || '')}</small></${full ? 'h2' : 'h3'}><p>${esc(m.intro || '')}</p></article>`;
     }).join('');
   });
   initCarousels();
 }
 function initCarousels() {
-  $$('[data-carousel]').forEach((c) => {
-    if (c.dataset.ready) return;
+  $$('[data-carousel]').forEach((c, offset) => {
+    const slides = $$('.carousel-slide', c);
+    if (slides.length < 2 || c.dataset.ready) return;
     c.dataset.ready = '1';
-    const track = $('.carousel-track', c);
-    const slides = $$('.carousel-slide', track);
-    if (slides.length < 2) return;
-    let i = 0, timer = 0;
-    let paused = c.dataset.autoplay !== 'true' || reduce.matches;
-    const bar = document.createElement('div');
-    bar.className = 'carousel-bar';
-    bar.innerHTML = `<button type="button" data-p aria-label="${esc(UI.prev)}">${ARROW('l')}</button><button type="button" data-n aria-label="${esc(UI.next)}">${ARROW('r')}</button><span class="carousel-count" aria-live="polite"></span>${c.dataset.autoplay === 'true' ? `<button type="button" data-t></button>` : ''}<button type="button" data-f>${esc(UI.full)}</button>`;
-    c.after(bar);
-    const count = $('.carousel-count', bar), tog = $('[data-t]', bar);
-    const upd = () => { count.textContent = `${i + 1} / ${slides.length}`; if (tog) { tog.textContent = paused ? UI.play : UI.pause; tog.setAttribute('aria-pressed', String(!paused)); } };
-    const go = (n, user) => { i = (n + slides.length) % slides.length; track.scrollTo({ left: slides[i].offsetLeft - slides[0].offsetLeft, behavior: reduce.matches ? 'auto' : 'smooth' }); upd(); if (user) stop(); };
-    const tick = () => { clearTimeout(timer); if (!paused) timer = setTimeout(() => { if (!document.hidden && !c.matches(':hover') && !c.contains(document.activeElement)) go(i + 1); tick(); }, 4500); };
-    const stop = () => { if (!paused && c.dataset.autoplay === 'true') { paused = true; upd(); clearTimeout(timer); } };
-    $('[data-p]', bar).onclick = () => go(i - 1, true);
-    $('[data-n]', bar).onclick = () => go(i + 1, true);
-    if (tog) tog.onclick = () => { paused = !paused; upd(); tick(); };
-    $('[data-f]', bar).onclick = () => openFull(slides, i, c.getAttribute('aria-label'));
-    track.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') { e.preventDefault(); go(i + 1, true); } if (e.key === 'ArrowLeft') { e.preventDefault(); go(i - 1, true); } });
-    let st; track.addEventListener('scroll', () => { clearTimeout(st); st = setTimeout(() => { const n = Math.round(track.scrollLeft / track.clientWidth); if (n !== i) { i = n; upd(); } }, 80); }, { passive: true });
-    track.addEventListener('pointerdown', stop, { passive: true });
-    upd(); tick();
+    let index = 0, paused = reduce.matches || c.dataset.autoplay !== 'true';
+    const toggle = document.createElement('button');
+    toggle.className = 'slide-toggle';
+    toggle.type = 'button';
+    const paint = () => {
+      toggle.setAttribute('aria-label', paused ? UI.play : UI.pause);
+      toggle.textContent = paused ? '▶' : 'Ⅱ';
+    };
+    toggle.onclick = () => { paused = !paused; paint(); };
+    c.append(toggle);
+    paint();
+    const timer = setInterval(() => {
+      if (!c.isConnected) return clearInterval(timer);
+      if (paused || document.hidden) return;
+      index = (index + 1) % slides.length;
+      slides.forEach((slide, n) => slide.setAttribute('aria-hidden', String(n !== index)));
+    }, 4500 + offset * 350);
   });
-}
-function openFull(slides, start, label) {
-  let i = start;
-  const d = document.createElement('dialog');
-  d.className = 'carousel-dialog'; d.setAttribute('aria-label', label);
-  const show = () => { const img = $('img', slides[i]); d.querySelector('figure').innerHTML = `<img src="${esc(img.currentSrc || img.src)}" alt="${esc(img.alt)}">`; d.querySelector('.n').textContent = `${i + 1} / ${slides.length}`; };
-  d.innerHTML = `<figure></figure><div class="bar"><button type="button" data-p aria-label="${esc(UI.prev)}">${ARROW('l')}</button><span class="n"></span><button type="button" data-n aria-label="${esc(UI.next)}">${ARROW('r')}</button><button type="button" data-c>${esc(UI.close)}</button></div>`;
-  document.body.append(d);
-  $('[data-p]', d).onclick = () => { i = (i - 1 + slides.length) % slides.length; show(); };
-  $('[data-n]', d).onclick = () => { i = (i + 1) % slides.length; show(); };
-  $('[data-c]', d).onclick = () => d.close();
-  d.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') $('[data-n]', d).click(); if (e.key === 'ArrowLeft') $('[data-p]', d).click(); });
-  d.addEventListener('close', () => d.remove());
-  show(); d.showModal();
 }
 
 /* ---------- 圖鑑 ---------- */

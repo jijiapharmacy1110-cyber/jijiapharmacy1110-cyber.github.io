@@ -31,33 +31,33 @@
    },
    "photos": [
     {
-     "src": "assets/jidu.jpg",
-     "w": 1536,
-     "h": 864,
+     "src": "assets/portraits/jidu-0.webp",
+     "w": 600,
+     "h": 600,
      "alt": {
-      "zh": "吉多趴在坐墊上",
-      "en": "Jiduo lying on a cushion",
-      "ja": "クッションの上でくつろぐジードゥオ"
+      "zh": "吉多趴著休息",
+      "en": "Jiduo resting",
+      "ja": "くつろぐジードゥオ"
      }
     },
     {
-     "src": "assets/jidu-sitting.jpg",
-     "w": 1536,
-     "h": 864,
+     "src": "assets/portraits/jidu-1.webp",
+     "w": 600,
+     "h": 600,
      "alt": {
-      "zh": "吉多坐在椅子旁",
-      "en": "Jiduo sitting beside a chair",
-      "ja": "椅子のそばに座るジードゥオ"
+      "zh": "吉多端坐",
+      "en": "Jiduo sitting upright",
+      "ja": "座っているジードゥオ"
      }
     },
     {
-     "src": "assets/jidu-sofa.jpg",
-     "w": 864,
-     "h": 1536,
+     "src": "assets/portraits/jidu-2.webp",
+     "w": 600,
+     "h": 600,
      "alt": {
-      "zh": "吉多在沙發上休息",
-      "en": "Jiduo resting on the sofa",
-      "ja": "ソファで休むジードゥオ"
+      "zh": "吉多窩在靠墊上",
+      "en": "Jiduo on a cushion",
+      "ja": "クッションの上のジードゥオ"
      }
     }
    ]
@@ -93,43 +93,43 @@
    },
    "photos": [
     {
-     "src": "assets/xiduo.jpg",
-     "w": 864,
-     "h": 1536,
+     "src": "assets/portraits/xiduo-0.webp",
+     "w": 600,
+     "h": 600,
      "alt": {
-      "zh": "喜多坐在花朵床單上",
-      "en": "Xiduo sitting on floral bedding",
-      "ja": "花柄のシーツの上に座るシードゥオ"
+      "zh": "喜多縮起前腳",
+      "en": "Xiduo with paws tucked in",
+      "ja": "前足をしまったシードゥオ"
      }
     },
     {
-     "src": "assets/xiduo-window.jpg",
-     "w": 1152,
-     "h": 1536,
+     "src": "assets/portraits/xiduo-1.webp",
+     "w": 600,
+     "h": 600,
      "alt": {
-      "zh": "喜多在窗邊看向鏡頭",
-      "en": "Xiduo looking at the camera by a window",
-      "ja": "窓辺でカメラを見るシードゥオ"
+      "zh": "喜多抬頭",
+      "en": "Xiduo looking up",
+      "ja": "見上げるシードゥオ"
      }
     },
     {
-     "src": "assets/xiduo-closeup.jpg",
-     "w": 1152,
-     "h": 1536,
+     "src": "assets/portraits/xiduo-2.webp",
+     "w": 600,
+     "h": 600,
      "alt": {
-      "zh": "喜多抬頭的近照",
-      "en": "Close-up of Xiduo looking up",
-      "ja": "顔を上げたシードゥオのアップ"
+      "zh": "喜多休息",
+      "en": "Xiduo resting",
+      "ja": "休んでいるシードゥオ"
      }
     },
     {
-     "src": "assets/xiduo-rest.jpg",
-     "w": 864,
-     "h": 1536,
+     "src": "assets/portraits/xiduo-3.webp",
+     "w": 600,
+     "h": 600,
      "alt": {
-      "zh": "喜多蓋著被子休息",
-      "en": "Xiduo resting under a blanket",
-      "ja": "毛布に入って休むシードゥオ"
+      "zh": "喜多看向鏡頭",
+      "en": "Xiduo looking at the camera",
+      "ja": "カメラを見つめるシードゥオ"
      }
     }
    ]
@@ -165,43 +165,115 @@
    },
    "photos": [
     {
-     "src": "assets/lulu-portrait.jpg",
-     "w": 864,
-     "h": 1536,
+     "src": "assets/portraits/lulu-0.webp",
+     "w": 600,
+     "h": 600,
      "alt": {
-      "zh": "嚕嚕戴著藍色項圈",
-      "en": "Lulu wearing a blue collar",
-      "ja": "青い首輪をつけたルル"
+      "zh": "嚕嚕抬頭望著鏡頭",
+      "en": "Lulu looking up",
+      "ja": "見上げるルル"
      }
     },
     {
-     "src": "assets/lulu-nap.jpg",
-     "w": 1536,
-     "h": 796,
+     "src": "assets/portraits/lulu-1.webp",
+     "w": 600,
+     "h": 600,
      "alt": {
-      "zh": "嚕嚕午睡時光",
-      "en": "Lulu at nap time",
+      "zh": "嚕嚕午睡",
+      "en": "Lulu napping",
       "ja": "お昼寝中のルル"
      }
     },
     {
-     "src": "assets/lulu-sun.jpg",
-     "w": 864,
-     "h": 1536,
+     "src": "assets/portraits/lulu-2.webp",
+     "w": 600,
+     "h": 600,
      "alt": {
-      "zh": "陽光下的嚕嚕",
-      "en": "Lulu in the sunshine",
-      "ja": "日なたのルル"
+      "zh": "嚕嚕好奇地張望",
+      "en": "Lulu looking curious",
+      "ja": "興味津々のルル"
      }
     },
     {
-     "src": "assets/lulu-curious.jpg",
-     "w": 1536,
-     "h": 864,
+     "src": "assets/portraits/lulu-3.webp",
+     "w": 600,
+     "h": 600,
      "alt": {
-      "zh": "嚕嚕好奇地看向鏡頭",
-      "en": "Lulu looking curiously at the camera",
-      "ja": "興味津々でカメラを見るルル"
+      "zh": "嚕嚕在窗光下休息",
+      "en": "Lulu resting in the light",
+      "ja": "日差しを浴びるルル"
+     }
+    }
+   ]
+  },
+  {
+   "visible": true,
+   "reviewed": true,
+   "publishAt": "",
+   "unpublishAt": "",
+   "createdAt": "2026-12-15T12:00:00.000Z",
+   "updatedAt": "2026-12-15T12:00:00.000Z",
+   "updatedBy": "seed",
+   "id": "oululu",
+   "slug": "oululu",
+   "name": "歐嚕嚕",
+   "role": "副店長",
+   "order": 40,
+   "autoplay": true,
+   "intro": "歐嚕嚕是我們從臺北市動物之家領養的美短捲耳貓，是個怕生的男生。目前他只親近嚕嚕和店裡的夥伴。之後，他會在二樓慢慢熟悉新環境。遇見他時，請留點距離，讓他自己決定何時靠近。",
+   "translations": {
+    "en": {
+     "name": "Oululu",
+     "role": "Assistant store manager",
+     "reviewed": true,
+     "intro": "We adopted Oululu, a shy male American Shorthair with curled ears, from the Taipei Animal Shelter. For now, he only feels comfortable with Lulu and our staff. He’ll have time to settle in upstairs. If you see him, please give him space and let him come to you."
+    },
+    "ja": {
+     "name": "オウルル",
+     "role": "副店長",
+     "reviewed": true,
+     "intro": "台北市動物之家から迎えたオウルルは、くるんと反った耳が特徴のアメリカンショートヘアの男の子です。人見知りで、今はルルとスタッフにだけ心を許しています。これから2階で少しずつ新しい環境に慣れていく予定です。見かけても、そっと見守ってください。"
+    }
+   },
+   "photos": [
+    {
+     "src": "assets/portraits/oululu-0.webp",
+     "w": 600,
+     "h": 600,
+     "alt": {
+      "zh": "歐嚕嚕側身望向鏡頭",
+      "en": "Oululu looking at the camera",
+      "ja": "こちらを見つめるオウルル"
+     }
+    },
+    {
+     "src": "assets/portraits/oululu-1.webp",
+     "w": 600,
+     "h": 600,
+     "alt": {
+      "zh": "歐嚕嚕低頭探看",
+      "en": "Oululu peeking up",
+      "ja": "上目遣いのオウルル"
+     }
+    },
+    {
+     "src": "assets/portraits/oululu-2.webp",
+     "w": 600,
+     "h": 600,
+     "alt": {
+      "zh": "歐嚕嚕側躺休息",
+      "en": "Oululu lying on his side",
+      "ja": "横になったオウルル"
+     }
+    },
+    {
+     "src": "assets/portraits/oululu-3.webp",
+     "w": 600,
+     "h": 600,
+     "alt": {
+      "zh": "歐嚕嚕坐著瞇起眼睛",
+      "en": "Oululu sitting with sleepy eyes",
+      "ja": "目を細めるオウルル"
      }
     }
    ]

@@ -1,6 +1,6 @@
 // 頁面模板（三語）。文字盡量沿用現行站已公開的句子，翻譯會自動取用現行站既有譯文。
 import { T, U, CLIENT, pick, PREFIX, HTML_LANG, OG_LOCALE, LANG_NAME, LANG_FULL, LANGS } from './i18n.mjs';
-import { buildingSection, fern, herb, mortar, gecko, shell, beetle, coral, pawIcon } from './illustrations.mjs';
+import { buildingSection, fern, herb, mortar, gecko, specimen, beetle, coral, pawIcon } from './illustrations.mjs';
 import { SITE_DEFAULTS, SERVICES_1F, SERVICES_2F } from '../src/schema.js';
 
 export const ORIGIN = 'https://jijiapharmacy.com';
@@ -160,13 +160,13 @@ function home(lang, seed) {
 <section class="section zone-night" aria-labelledby="zk-h"><div class="wrap">
 <div class="section-head"><h2 id="zk-h">${esc(L(T('二樓，一座小小的自然典藏室', 'Upstairs, a small cabinet of natural history', '2階は、小さな自然の標本室')))}</h2><p>${esc(L(T('從缸體、光線到陸地與水域，探索微型生態的層次。歡迎洽詢造景需求。')))}</p></div>
 <div class="plates cabinet">
-${[[gecko, T('爬蟲', 'Reptiles', '爬虫類'), 'Reptilia'], [fern, T('蕨類與植栽', 'Ferns and plants', 'シダと植物'), 'Pteridophyta'], [shell, T('貝殼與標本', 'Shells and specimens', '貝殻と標本'), 'Mollusca'], [beetle, T('昆蟲', 'Insects', '昆虫'), 'Insecta']].map(([fn, name, latin], i) => `<figure class="plate"><div class="art" aria-hidden="true">${fn({ id: `cab-${i}-${lang}` })}</div><figcaption><span><h3>${esc(L(name))}</h3><span class="sci" lang="la">${latin}</span></span><span class="no">Pl. ${['I', 'II', 'III', 'IV'][i]}</span></figcaption></figure>`).join('')}
+${[[gecko, T('爬蟲', 'Reptiles', '爬虫類'), 'Reptilia'], [fern, T('蕨類與植栽', 'Ferns and plants', 'シダと植物'), 'Pteridophyta'], [specimen, T('標本', 'Specimens', '標本'), 'Specimina'], [beetle, T('昆蟲', 'Insects', '昆虫'), 'Insecta']].map(([fn, name, latin], i) => `<figure class="plate"><div class="art" aria-hidden="true">${fn({ id: `cab-${i}-${lang}` })}</div><figcaption><span><h3>${esc(L(name))}</h3><span class="sci" lang="la">${latin}</span></span><span class="no">Pl. ${['I', 'II', 'III', 'IV'][i]}</span></figcaption></figure>`).join('')}
 </div>
 <p class="small" style="margin-top:1rem">${esc(L(T('插畫為原創線稿，不是實景照片或實際庫存。', 'Illustrations are original line drawings, not photos of the shop or its stock.', 'イラストはオリジナルの線画で、店舗や在庫の写真ではありません。')))}</p>
 <div data-home="showZukan" data-zukan-teaser data-keep-section hidden style="margin-top:3rem"><h3 style="font-size:var(--fs-h3);margin-bottom:1.25rem">${esc(L(T('生態圖鑑', 'Field guide', '生き物図鑑')))}</h3><div class="plates" data-zukan-plates></div></div>
 <div class="hero-links" style="margin-top:2rem"><a class="link-arrow" href="${pathOf('nature', lang)}">${esc(L(T('探索自然空間')))}</a><a class="link-arrow" href="${pathOf('zukan', lang)}">${esc(L(T('打開整本圖鑑', 'Open the field guide', '図鑑をひらく')))}</a></div></div></section>
 <section class="section" data-home="showMembers" aria-labelledby="mb-h"><div class="wrap">
-<div class="section-head"><h2 id="mb-h">${esc(L(T('吉佳的貓咪團隊')))}</h2><p>${esc(L(T('董事長吉多、經理喜多，還有店長嚕嚕。三位毛茸茸的夥伴，一起為吉佳添上溫暖的日常。')))}</p></div>
+<div class="section-head"><h2 id="mb-h">${esc(L(T('吉佳的貓咪團隊')))}</h2><p>${esc(L(T('董事長吉多、經理喜多、店長嚕嚕，還有副店長歐嚕嚕。','Meet Jiduo, Xiduo, Lulu and our assistant store manager, Oululu.','会長のジードゥオ、マネージャーのシードゥオ、店長のルル、そして副店長のオウルルです。')))}</p></div>
 <div class="members" data-members="compact">${membersStatic(seed.members, lang, false)}</div>
 <p class="small" style="margin-top:1.5rem">${esc(L(T('以上為貓咪的趣味職稱。是否在店、活動範圍及是否開放互動，以現場公告與工作人員指引為準；請尊重牠們的休息，不要自行餵食。')))}</p></div></section>
 <section class="section zone-paper" data-home="showProducts" data-featured-wrap hidden aria-labelledby="ft-h"><div class="wrap">
@@ -182,11 +182,11 @@ export function membersStatic(members, lang, full) {
   return members.map((m) => {
     const tr = lang !== 'zh' && m.translations?.[lang]?.reviewed ? m.translations[lang] : {};
     const name = tr.name || m.name, role = tr.role || m.role, intro = tr.intro || m.intro;
-    const photos = full ? m.photos : m.photos.slice(0, 3);
+    const photos = m.photos;
     const label = pick(CLIENT.photosOf, lang).replace('{name}', name);
     const sig = [m.slug, name, role, intro, ...photos.map((p) => p.id || p.src)].join('|');
-    return `<article class="member" id="${esc(m.slug)}" data-sig="${esc(sig)}"><div class="carousel" data-carousel data-autoplay="${full && m.autoplay ? 'true' : 'false'}" role="region" aria-roledescription="carousel" aria-label="${esc(label)}">
-<div class="carousel-track" tabindex="0">${photos.map((p, i) => `<figure class="carousel-slide" role="group" aria-roledescription="slide" aria-label="${i + 1} / ${photos.length}"><img src="/${esc(p.src.replace(/\.jpg$/, '-800.webp'))}" srcset="/${esc(p.src.replace(/\.jpg$/, '-480.webp'))} 480w, /${esc(p.src.replace(/\.jpg$/, '-800.webp'))} 800w, /${esc(p.src.replace(/\.jpg$/, '-1200.webp'))} 1200w" sizes="(max-width: 960px) 92vw, 30vw" width="${p.w}" height="${p.h}" alt="${esc((lang !== 'zh' && m.translations?.[lang]?.reviewed && p.alt[lang]) || p.alt.zh)}" ${full && i === 0 && m === members[0] ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"></figure>`).join('')}</div></div>
+    return `<article class="member" id="${esc(m.slug)}" data-sig="${esc(sig)}"><div class="carousel" data-carousel data-autoplay="${m.autoplay ? 'true' : 'false'}" role="region" aria-roledescription="carousel" aria-label="${esc(label)}">
+<div class="carousel-track">${photos.map((p, i) => `<figure class="carousel-slide" aria-hidden="${i !== 0}" role="group" aria-roledescription="slide" aria-label="${i + 1} / ${photos.length}"><img src="/${esc(p.src)}" width="${p.w}" height="${p.h}" alt="${esc((lang !== 'zh' && m.translations?.[lang]?.reviewed && p.alt[lang]) || p.alt.zh)}" ${full && i === 0 && m === members[0] ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"></figure>`).join('')}</div></div>
 <${full ? 'h2' : 'h3'}>${esc(name)} <small>${esc(role)}</small></${full ? 'h2' : 'h3'}><p>${esc(intro)}</p></article>`;
   }).join('');
 }
@@ -307,7 +307,7 @@ function zukan(lang) {
 <div class="zone-night">
 <header class="page-head zone-night" data-zukan-head><div class="wrap grid"><div><h1>${esc(L(U.zukan))}</h1><p class="lede" style="margin-top:1.25rem">${esc(L(T('二樓常見的生物，一張一張認識。每一筆資料都附上可查證的來源。', 'Meet the animals you may find upstairs, one plate at a time. Every entry lists sources you can check.', '2階で出会える生き物を、一枚ずつ紹介します。どの項目にも確認できる出典を付けています。')))}</p>
 <p class="small">${esc(L(T('圖鑑是一般知識介紹，不代表店內一定有這些生物，也不是飼養或醫療建議。', 'The guide is general information. It does not mean these animals are in the shop, and it is not care or veterinary advice.', '図鑑は一般的な情報です。店内にこれらの生き物がいることを示すものではなく、飼育や獣医療の助言でもありません。')))}</p></div>
-<div class="art" aria-hidden="true">${shell({ id: 'zk-sh-' + lang })}</div></div></header>
+<div class="art" aria-hidden="true">${specimen({ id: 'zk-sh-' + lang })}</div></div></header>
 <section class="section" data-zukan-list-wrap aria-labelledby="zl-h"><div class="wrap"><h2 id="zl-h" class="vh">${esc(L(T('物種列表', 'Species', '種の一覧')))}</h2><div class="filters" data-zukan-filters></div><div class="plates" data-zukan-list><p class="empty">${esc(L(CLIENT.loading))}</p></div></div></section>
 <section class="section" data-zukan-detail hidden><div class="wrap"></div></section>
 </div>` });
@@ -316,8 +316,8 @@ function zukan(lang) {
 /* ---------- 成員 ---------- */
 function members(lang, seed) {
   const L = (v) => pick(v, lang);
-  return layout({ lang, page: 'members', title: L(U.members), desc: L(T('董事長吉多、經理喜多，還有店長嚕嚕。三位毛茸茸的夥伴，一起為吉佳添上溫暖的日常。')), body: `
-<header class="page-head"><div class="wrap grid"><div><h1>${esc(L(T('吉佳的貓咪團隊')))}</h1><p class="lede" style="margin-top:1.25rem">${esc(L(T('董事長吉多、經理喜多，還有店長嚕嚕。三位毛茸茸的夥伴，一起為吉佳添上溫暖的日常。')))}</p></div></div></header>
+  return layout({ lang, page: 'members', title: L(U.members), desc: L(T('董事長吉多、經理喜多、店長嚕嚕，還有副店長歐嚕嚕。','Meet Jiduo, Xiduo, Lulu and our assistant store manager, Oululu.','会長のジードゥオ、マネージャーのシードゥオ、店長のルル、そして副店長のオウルルです。')), body: `
+<header class="page-head"><div class="wrap grid"><div><h1>${esc(L(T('吉佳的貓咪團隊')))}</h1><p class="lede" style="margin-top:1.25rem">${esc(L(T('董事長吉多、經理喜多、店長嚕嚕，還有副店長歐嚕嚕。','Meet Jiduo, Xiduo, Lulu and our assistant store manager, Oululu.','会長のジードゥオ、マネージャーのシードゥオ、店長のルル、そして副店長のオウルルです。')))}</p></div></div></header>
 <section class="section"><div class="wrap"><div class="members" data-members="full">${membersStatic(seed.members, lang, true)}</div>
 <p class="small" style="margin-top:2rem">${esc(L(T('以上為貓咪的趣味職稱。是否在店、活動範圍及是否開放互動，以現場公告與工作人員指引為準；請尊重牠們的休息，不要自行餵食。')))}</p></div></section>
 <section class="section zone-paper"><div class="wrap two-col"><div><h2>${esc(L(T('嗨，我是嚕嚕。吉佳的貓咪店長。')))}</h2></div><div><p class="lede">${esc(L(T('把日子過得慢一點，把好奇心留多一點。嚕嚕象徵吉佳親切的一面；是否在店、活動範圍與是否開放互動，以現場公告與工作人員指引為準。')))}</p>
@@ -363,7 +363,7 @@ function about(lang) {
 <div class="art"><img src="/assets/brand-mark-480.webp" width="480" height="496" alt="${esc(L(T('吉佳藥局店徽｜吉字與貓掌。')))}" style="max-width:12rem;border-radius:6px"></div></div></header>
 <section class="section"><div class="wrap two-col"><div><h2>${esc(L(T('一個「吉」字，一份溫暖的迎接。')))}</h2></div><div class="prose"><p class="lede">${esc(L(T('以「吉」字變形結合貓掌，延伸原木的溫度。這是吉佳對日常照護與生命之美的想像：專業、親切、溫暖、簡潔，並讓自然生態成為值得細細品味的另一層風景。')))}</p>
 <p>${esc(L(T('我們以原木色、深墨綠與米白作為主色：藥局區乾淨明亮，自然空間則多一點植栽的質感。')))}</p>
-<p><a class="link-arrow" href="${pathOf('members', lang)}">${esc(L(T('認識吉多、喜多與嚕嚕', 'Meet Jiduo, Xiduo and Lulu', 'ジードゥオ・シードゥオ・ルルの紹介')))}</a></p></div></div></section>
+<p><a class="link-arrow" href="${pathOf('members', lang)}">${esc(L(T('認識吉多、喜多、嚕嚕與歐嚕嚕', 'Meet Jiduo, Xiduo, Lulu and Oululu', 'ジードゥオ・シードゥオ・ルル・オウルルの紹介')))}</a></p></div></div></section>
 <section class="section zone-paper"><div class="wrap two-col"><div><h2>${esc(L(T('服務提供者資訊')))}</h2><p style="margin-top:1rem">${esc(L(T('一樓藥局與二樓空間由各自合法經營主體負責，空間、金流與人員各自分開。')))}</p></div>
 <div><dl class="info-list"><dt>${esc(L(T('一樓｜社區藥局')))}</dt><dd data-s="一樓經營主體" data-empty="${esc(L(T('登記確認後公告')))}">${esc(L(T('登記確認後公告')))}</dd><dt>${esc(L(T('二樓｜自然與特寵空間')))}</dt><dd data-s="二樓經營主體" data-empty="${esc(L(T('登記確認後公告')))}">${esc(L(T('登記確認後公告')))}</dd></dl>
 <h3 style="margin-top:2.5rem;font-size:1.15rem">${esc(L(T('服務狀態標示說明')))}</h3>

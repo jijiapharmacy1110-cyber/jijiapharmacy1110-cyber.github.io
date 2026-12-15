@@ -146,15 +146,11 @@ export function fern({ id = 'fn', title = '' } = {}) {
   return `<svg class="plate-drawing" viewBox="0 0 260 400" role="img" aria-labelledby="${id}-t" xmlns="http://www.w3.org/2000/svg"><title id="${id}-t">${title}</title><g fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round">${s}</g></svg>`;
 }
 
-/* ---------- 鸚鵡螺切面（對數螺線） ---------- */
-export function shell({ id = 'sh', title = '' } = {}) {
-  const cx = 150, cy = 150, a = 4.2, b = .1765;
-  let outer = '', chambers = '';
-  for (let th = 0; th <= Math.PI * 6.2; th += .06) { const r = a * Math.exp(b * th); outer += `${outer ? 'L' : 'M'}${f(cx + r * Math.cos(th))} ${f(cy + r * Math.sin(th))} `; }
-  for (let k = 8; k < 36; k++) { const th = k * .52 + 2.2, r1 = a * Math.exp(b * th), r0 = a * Math.exp(b * (th - Math.PI * 2)); const p0 = [cx + r0 * Math.cos(th), cy + r0 * Math.sin(th)], p1 = [cx + r1 * Math.cos(th), cy + r1 * Math.sin(th)]; const mx = (p0[0] + p1[0]) / 2 + Math.cos(th + 1.6) * (r1 - r0) * .18, my = (p0[1] + p1[1]) / 2 + Math.sin(th + 1.6) * (r1 - r0) * .18; chambers += `<path d="M${f(p0[0])} ${f(p0[1])} Q${f(mx)} ${f(my)} ${f(p1[0])} ${f(p1[1])}"/>`; }
-  return `<svg class="plate-drawing" viewBox="0 0 300 300" role="img" aria-labelledby="${id}-t" xmlns="http://www.w3.org/2000/svg"><title id="${id}-t">${title}</title><g fill="none" stroke="currentColor" stroke-linecap="round"><path d="${outer}" stroke-width="1.5"/><g stroke-width=".9">${chambers}</g></g></svg>`;
+// Pinned butterfly specimen with a catalog label
+export function specimen({id='spec',title=''}={}) {
+ const wing = '<path d="M3 123 C30 80 90 37 125 42 Q138 48 125 78 L112 105 Q102 133 73 138 Q103 156 80 184 Q69 197 54 193 L45 209 L41 191 Q10 190 3 146Z"/><path d="M4 129 Q70 104 125 45 M3 133 L72 138 M4 137 Q44 144 80 183 M6 142 L41 191 M36 115 L68 69 M60 100 L118 87 M51 110 L98 127 M38 148 L75 141 M25 157 L62 191 M5 119 Q48 65 111 46 M9 154 Q41 215 86 161"/>'+Array.from({length:6},(_,i)=>'<ellipse cx="'+(114-i*4)+'" cy="'+(58+i*12)+'" rx="3" ry="5" transform="rotate(23 '+(114-i*4)+' '+(58+i*12)+')"/>').join('');
+ return `<svg class="plate-drawing" viewBox="0 0 300 270" xmlns="http://www.w3.org/2000/svg"><title>${title}</title><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" transform="translate(150 0)"><g>${wing}</g><g transform="scale(-1 1)">${wing}</g><ellipse cy="141" rx="5" ry="37"/><circle cy="99" r="5"/><path d="M-2 96 Q-4 78 -19 65 M2 96 Q4 78 19 65 M-39 222 H39 V249 H-39Z M-29 232 H29 M-29 239 H10"/></g></svg>`;
 }
-
 /* ---------- 甲蟲（左右對稱） ---------- */
 export function beetle({ id = 'bt', title = '' } = {}) {
   const half = 'M120 92 C100 92 86 108 84 140 C82 178 92 220 120 246';

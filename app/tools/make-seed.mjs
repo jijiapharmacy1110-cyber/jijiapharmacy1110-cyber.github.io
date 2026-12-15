@@ -36,8 +36,24 @@ const members = [
       photo('lulu-nap.jpg', 1536, 796, '嚕嚕午睡時光', 'Lulu at nap time', 'お昼寝中のルル'),
       photo('lulu-sun.jpg', 864, 1536, '陽光下的嚕嚕', 'Lulu in the sunshine', '日なたのルル'),
       photo('lulu-curious.jpg', 1536, 864, '嚕嚕好奇地看向鏡頭', 'Lulu looking curiously at the camera', '興味津々でカメラを見るルル')] },
+  {id:'oululu',slug:'oululu',name:'歐嚕嚕',role:'副店長',order:40,autoplay:true,
+    intro:'歐嚕嚕是我們從臺北市動物之家領養的美短捲耳貓，是個怕生的男生。目前他只親近嚕嚕和店裡的夥伴。之後，他會在二樓慢慢熟悉新環境。遇見他時，請留點距離，讓他自己決定何時靠近。',
+    translations:{
+      en:{name:'Oululu',role:'Assistant store manager',reviewed:true,intro:'We adopted Oululu, a shy male American Shorthair with curled ears, from the Taipei Animal Shelter. For now, he only feels comfortable with Lulu and our staff. He’ll have time to settle in upstairs. If you see him, please give him space and let him come to you.'},
+      ja:{name:'オウルル',role:'副店長',reviewed:true,intro:'台北市動物之家から迎えたオウルルは、くるんと反った耳が特徴のアメリカンショートヘアの男の子です。人見知りで、今はルルとスタッフにだけ心を許しています。これから2階で少しずつ新しい環境に慣れていく予定です。見かけても、そっと見守ってください。'}
+    },photos:[]},
 ].map((m) => ({ ...wf(true), ...m }));
 
+const poses = {
+  jidu:['趴著休息|resting|くつろぐ','端坐|sitting upright|座っている','窩在靠墊上|on a cushion|クッションの上の'],
+  xiduo:['縮起前腳|with paws tucked in|前足をしまった','抬頭|looking up|見上げる','休息|resting|休んでいる','看向鏡頭|looking at the camera|カメラを見つめる'],
+  lulu:['抬頭望著鏡頭|looking up|見上げる','午睡|napping|お昼寝中の','好奇地張望|looking curious|興味津々の','在窗光下休息|resting in the light|日差しを浴びる'],
+  oululu:['側身望向鏡頭|looking at the camera|こちらを見つめる','低頭探看|peeking up|上目遣いの','側躺休息|lying on his side|横になった','坐著瞇起眼睛|sitting with sleepy eyes|目を細める']
+};
+for (const m of members) m.photos=poses[m.id].map((line,i)=>{
+  const [zh,en,ja]=line.split('|');
+  return photo('portraits/'+m.id+'-'+i+'.webp',600,600,m.name+zh,m.translations.en.name+' '+en,ja+m.translations.ja.name);
+});
 const prod = products.map((p, i) => ({ ...wf(true), id: 'legacy-' + p.code.toLowerCase(), code: p.code, floor: p.floor, category: p.category, name: p.name, brand: '', summary: p.summary, spec: '', species: '', status: '', price: '', notice: p.notice, images: [], featured: p.featured, inquirable: true, order: p.order,
   translations: { en: { ...clean(p.en), reviewed: true }, ja: { ...clean(p.ja), reviewed: true } } }));
 function clean(o) { const r = {}; for (const [k, v] of Object.entries(o)) if (v) r[k] = v; return r; }
